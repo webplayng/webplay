@@ -1,2 +1,43 @@
-# webplay
-Webplay Hosting
+# Webplay website
+
+The public website for Webplay hosting: plain PHP 8.2+ and MySQL, hand-written HTML, CSS and JavaScript. There is no framework and nothing to compile.
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `public/` | Everything browsers can reach: `index.php`, styles, scripts, pictures |
+| `app/views/` | The HTML of each page |
+| `app/lib/` | Database, domain search and contact form code |
+| `app/bootstrap.php` | Company name, phone numbers, email, address |
+| `database/` | `schema.sql` makes the tables, `seed.sql` fills in the starting content |
+| `tools/artwork/` | The source of the 3D pictures. Not needed on the server |
+
+## Put it on a cPanel server
+
+1. Create a MySQL database and user, then import `database/schema.sql` and `database/seed.sql` in phpMyAdmin.
+2. Upload `app/` to your home folder, next to `public_html` and not inside it.
+3. Upload the contents of `public/` into `public_html`, including the hidden `.htaccess` file.
+4. Copy `app/config.sample.php` to `app/config.php` and fill in the database details and a long random `secret`.
+5. Choose PHP 8.2 or newer, with the `curl`, `mbstring` and `pdo_mysql` extensions.
+
+For a subdomain, keep `app/` beside that subdomain's folder in the same way.
+
+`app/config.php` holds your password and is ignored by git. Never add it to this public repository.
+
+## Everyday changes
+
+- **Hosting plans and prices:** the `plans` table. Prices are in naira a year.
+- **Domain extensions and prices:** the `domain_extensions` table. An empty price is not shown.
+- **Questions and answers:** the `faqs` table.
+- **Messages from the contact form:** the `enquiries` table.
+- **Web design price:** `app/views/home.php`, and the answer about it in `faqs`.
+- **Colours:** the first lines of `public/assets/css/site.css`.
+
+## Run it on your computer
+
+Fill in `app/config.php`, then run `php -S localhost:8000 -t public` and open http://localhost:8000.
+
+## Credits
+
+Inter typeface (SIL Open Font License, see `public/assets/fonts`). Icons from Lucide (ISC licence).

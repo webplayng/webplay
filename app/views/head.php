@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><?= e($title) ?></title>
+<?php if (!empty($description)): ?>
+<meta name="description" content="<?= e($description) ?>">
+<?php endif ?>
+<meta name="theme-color" content="#0c2d1c">
+<link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="<?= asset('js/theme.js') ?>"></script>
+<link rel="stylesheet" href="<?= asset('css/site.css') ?>">
+<script src="<?= asset('js/site.js') ?>" defer></script>
+</head>
