@@ -7,9 +7,9 @@
 <?php if (!empty($description)): ?>
 <meta name="description" content="<?= e($description) ?>">
 <?php endif ?>
-<meta name="theme-color" content="#0c2d1c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <script src="<?= asset('js/theme.js') ?>"></script>
 <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
 <script src="<?= asset('js/site.js') ?>" defer></script>

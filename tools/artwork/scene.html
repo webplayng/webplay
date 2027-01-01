@@ -8,7 +8,7 @@ r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.74;r.shadowMap.enab
 document.body.append(r.domElement);
 const env=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
 const M=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.38,clearcoat:.5,clearcoatRoughness:.3,envMapIntensity:.75,...o});
-const C={lime:M('#7cc21a'),em:M('#1f8a55'),deep:M('#0b3a24'),white:M('#eef2ef'),ink:M('#1a211d'),grey:M('#9aa5a0'),mint:M('#bfe8cf')};
+const C={lime:M('#7cc21a'),em:M('#1f8a55'),deep:M('#26292c'),white:M('#eef2ef'),ink:M('#1a211d'),grey:M('#9aa5a0'),mint:M('#bfe8cf')};
 const glow=c=>new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.2});
 const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
 const box=(w,h,d,rad,m,x,y,z)=>mesh(new RB(w,h,d,6,rad),m,x,y,z);
@@ -28,9 +28,9 @@ function cursor(s,m=C.lime){const p=new T.Shape();[[0,0],[0,-1.5],[.36,-1.17],[.
  const o=mesh(new T.ExtrudeGeometry(p,{depth:.22,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:5}),m);o.scale.setScalar(s);return o}
 function browser(w,h,txt){const g=G(box(w,h,.3,.14,C.white,0,0,0));
  const c=document.createElement('canvas');c.width=1400;c.height=1400*h/w;const x=c.getContext('2d'),W=c.width,H=c.height;
- x.fillStyle='#f4f7f5';x.fillRect(0,0,W,H);x.fillStyle='#0c2d1c';x.fillRect(0,0,W,210);
+ x.fillStyle='#f4f7f5';x.fillRect(0,0,W,H);x.fillStyle='#2a2d30';x.fillRect(0,0,W,210);
  ['#84c225','#dfe9e3','#dfe9e3'].forEach((q,i)=>{x.fillStyle=q;x.beginPath();x.arc(85+i*64,105,21,0,7);x.fill()});
- x.fillStyle='#fff';x.beginPath();x.roundRect(300,48,W-370,114,57);x.fill();x.fillStyle='#0c2d1c';x.font='800 64px I';x.textBaseline='middle';x.fillText(txt,352,109);
+ x.fillStyle='#fff';x.beginPath();x.roundRect(300,48,W-370,114,57);x.fill();x.fillStyle='#2a2d30';x.font='800 64px I';x.textBaseline='middle';x.fillText(txt,352,109);
  x.fillStyle='#1f8a55';x.beginPath();x.roundRect(80,290,W*.5,H*.36,36);x.fill();x.fillStyle='#84c225';x.beginPath();x.arc(80+W*.38,290+H*.2,H*.1,0,7);x.fill();
  x.fillStyle='#16211b';x.beginPath();x.roundRect(W*.6,300,W*.32,50,25);x.fill();x.beginPath();x.roundRect(W*.6,378,W*.24,50,25);x.fill();
  x.fillStyle='#c6d0ca';[470,520].forEach((y,i)=>{x.beginPath();x.roundRect(W*.6,y,W*(.32-i*.08),22,11);x.fill()});

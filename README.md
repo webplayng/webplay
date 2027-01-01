@@ -40,4 +40,4 @@ Fill in `app/config.php`, then run `php -S localhost:8000 -t public` and open ht
 
 ## Credits
 
-Inter typeface (SIL Open Font License, see `public/assets/fonts`). Icons from Lucide (ISC licence).
+Inter and Plus Jakarta Sans typefaces (SIL Open Font License, see `public/assets/fonts`). Icons from Lucide (ISC licence). The photos of people are AI-generated, not real staff or customers.

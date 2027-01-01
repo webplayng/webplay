@@ -20,6 +20,9 @@
       label();
     };
   }
+  /* Phone menu closes after a tap */
+  const menu = $('menu');
+  if (menu) menu.addEventListener('click', (event) => { if (event.target.closest('nav a')) menu.open = false; });
   if (!$('finder')) return;
 
   /* Domain search. The rows match app/views/domain-results.php. */
@@ -63,23 +66,14 @@
     }
   };
 
-  /* Hosting plan picker */
-  for (const radio of document.querySelectorAll('input[name=plan]')) {
-    const show = () => {
-      for (const d of document.querySelectorAll('.detail')) d.classList.toggle('on', d.id === 'plan-' + radio.value);
-    };
-    radio.onchange = show;
-    if (radio.checked) show(); // browsers may restore an earlier choice
-  }
-
   /* Order buttons fill in the contact form */
   const form = $('enquiry');
   document.addEventListener('click', (event) => {
     const focus = event.target.closest('[data-focus]');
     if (focus) {
       event.preventDefault();
-      $(focus.dataset.focus).focus();
-      $('find').scrollIntoView();
+      scrollTo({ top: 0 });
+      $(focus.dataset.focus).focus({ preventScroll: true });
     }
     const link = event.target.closest('[data-need]');
     if (!link || event.ctrlKey || event.metaKey) return;
@@ -122,15 +116,4 @@
     $('sent').hidden = false;
     $('sent').focus();
   };
-
-  /* Phone bar: highlight the part of the page on screen */
-  const tabs = [...document.querySelectorAll('.dock a')];
-  const sections = [...document.querySelectorAll('[data-tab]')];
-  const watch = new IntersectionObserver(() => {
-    const line = innerHeight * 0.45;
-    const here = scrollY < 120 ? null : sections.filter((s) => s.getBoundingClientRect().top <= line).pop();
-    for (const t of tabs) t.classList.toggle('on', t.dataset.for === (here ? here.dataset.tab : 'top'));
-  }, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1], rootMargin: '0px 0px -55% 0px' });
-  sections.forEach((s) => watch.observe(s));
-  watch.observe(document.querySelector('.hero'));
 })();
