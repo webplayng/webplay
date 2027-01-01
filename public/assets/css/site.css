@@ -194,7 +194,7 @@ li>.icon{color:var(--text-green);width:18px;height:18px}
 .brand+p{margin-top:16px}
 .foot nav a{display:block;padding:5px 0;color:#b9bec1}
 .foot nav a:hover{color:#fff}
-.foot-end{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff1f}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff1f}
 .theme{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:#b9bec1;cursor:pointer}
 .theme:hover{color:#fff}
 .theme .icon{width:17px}
