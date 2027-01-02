@@ -1,16 +1,21 @@
 Options -Indexes
 RewriteEngine On
 
+# These folders are for the site itself, never for visitors.
+RewriteRule ^(app|database|tools)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule ^README\.md$ - [F,L]
+
 # Always use the secure address.
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# Real files are served as they are. Everything else goes to index.php.
+# Any address that does not exist shows 404.php.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [L]
+RewriteRule ^ 404.php [L]
 
 <IfModule mod_expires.c>
   ExpiresActive On

@@ -1,7 +1,7 @@
 <?php
 // The search box at the top of the home page and the Domains pages.
-// $results is the view that shows the answer, and $lookup is where site.js asks for it.
-$lookup ??= '/api/domains';
+// $results is the view that shows the answer, and $lookup is the kind of search that search.php runs for site.js.
+$lookup ??= 'domains';
 $results ??= 'domain-results';
 $hint ??= 'Find your domain name';
 $button ??= 'Search';

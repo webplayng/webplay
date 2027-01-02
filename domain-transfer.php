@@ -1,7 +1,16 @@
-<?php view('head', [
+<?php
+require __DIR__ . '/app/bootstrap.php';
+
+$typed = typed('domain');
+$search = $typed === '' ? null : transfer_check($typed);
+$faqs = faqs('transfer');
+$contact = ['interests' => interests(plans()), 'form' => ['interest' => 'transfer'], 'errors' => [], 'sent' => false];
+
+view('head', [
     'title'       => 'Move your domain to Webplay | Domain transfer',
     'description' => 'Move your .com, .ng, .com.ng, .co.uk or other domain to Webplay. Check whether it is ready to transfer and see what to do next.',
-]) ?>
+]);
+?>
 <body id="top">
 <a class="skip" href="#find">Skip to transfer check</a>
 <?php view('header') ?>
@@ -12,7 +21,7 @@
     <div class="intro-text">
       <h1>Move your domain to Webplay</h1>
       <p>Keep your domain, hosting and email in one place, with people you can call when you need help. Type your domain and we will check whether it is ready to move.</p>
-      <?php view('finder', ['action' => '/domain-transfer', 'lookup' => '/api/transfer', 'results' => 'transfer-results', 'hint' => 'Example: yourbusiness.com', 'button' => 'Check it', 'typed' => $typed, 'search' => $search]) ?>
+      <?php view('finder', ['action' => 'domain-transfer.php', 'lookup' => 'transfer', 'results' => 'transfer-results', 'hint' => 'Example: yourbusiness.com', 'button' => 'Check it', 'typed' => $typed, 'search' => $search]) ?>
     </div>
     <img src="<?= asset('img/transfer-large.webp') ?>" width="960" height="780" alt="">
   </div>
@@ -50,7 +59,7 @@
 
 <section class="band">
   <div class="wrap pair top">
-    <div><h2>Questions about moving a domain</h2><p class="lead">Not sure who manages your domain today? <a class="text" href="/whois">Look it up with Whois Search</a>.</p></div>
+    <div><h2>Questions about moving a domain</h2><p class="lead">Not sure who manages your domain today? <a class="text" href="whois.php">Look it up with Whois Search</a>.</p></div>
     <?php view('faqs', ['faqs' => $faqs]) ?>
   </div>
 </section>

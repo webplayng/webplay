@@ -25,15 +25,26 @@ function initials(string $name): string
     return mb_strtoupper(mb_substr($words[0], 0, 1) . mb_substr($words[1] ?? '', 0, 1));
 }
 
-/** Address of a file in public/assets, with a version so browsers fetch changes. */
+/** Address of a file in the assets folder, with a version so browsers fetch changes. */
 function asset(string $path): string
 {
-    $file = dirname(__DIR__, 2) . '/public/assets/' . $path;
-    // On cPanel the public folder is usually called public_html.
-    $file = is_file($file) ? $file : ($_SERVER['DOCUMENT_ROOT'] ?? '') . '/assets/' . $path;
-    return '/assets/' . $path . (is_file($file) ? '?v=' . filemtime($file) : '');
+    $file = dirname(__DIR__, 2) . '/assets/' . $path;
+    return 'assets/' . $path . (is_file($file) ? '?v=' . filemtime($file) : '');
 }
 
+/** What the visitor typed in the address or a form, always as text. */
+function typed(string $key): string
+{
+    return is_string($_GET[$key] ?? null) ? $_GET[$key] : '';
+}
+
+/** True when site.js asked, so the answer should be data and not a page. */
+function wants_json(): bool
+{
+    return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+}
+
+/** Shows a file from app/views. Header, footer and other shared parts are included this way. */
 function view(string $name, array $data = []): void
 {
     extract($data, EXTR_SKIP);
