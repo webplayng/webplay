@@ -1,0 +1,4 @@
+// Redraws the 3D pictures as PNG files. Only needed to change the artwork.
+// In this folder: npm i three @fontsource-variable/inter playwright, run a web server on port 8123, then: node render.js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();p.on('console',m=>m.type()=='error'&&console.log(m.text()));p.on('pageerror',e=>console.log(e.message));await p.goto('http://127.0.0.1:8123/art.html');await p.waitForFunction('window.ready',null,{timeout:30000});
+const only=process.argv.slice(2);for(const n of only.length?only:await p.evaluate('names')){const d=await p.evaluate(n=>shot(n),n);fs.writeFileSync(`./${n}.png`,Buffer.from(d.split(',')[1],'base64'))}await b.close()})()
