@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const CURRENCIES = ['NGN', 'USD'];
-const DOLLAR_MARKUP = 1.10; // dollar prices are the naira price plus 10%, then converted
+const DOLLAR_MARKUP = 1.15; // dollar prices are the naira price plus 15%, then converted
 const RATE_SOURCES = [
     'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',
     'https://latest.currency-api.pages.dev/v1/currencies/usd.min.json',

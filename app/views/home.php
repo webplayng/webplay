@@ -110,7 +110,7 @@ view('head', [
     <img class="photo" src="<?= asset('img/web-design.webp') ?>" width="1000" height="750" alt="A shop owner working on a laptop" loading="lazy">
     <div>
       <h2>No website yet? We will design, build and launch it for you</h2>
-      <p class="lead">Tell us about your business and we will create a 5 to 7 page website in about 3 days, for <?= price(25000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
+      <p class="lead">Tell us about your business and we will create a website around it, from <?= price(280000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
       <ul class="ticks"><li><?= icon('check') ?>Company email addresses</li><li><?= icon('check') ?>Contact form</li><li><?= icon('check') ?>Facebook page</li><li><?= icon('check') ?>Basic SEO</li></ul>
       <a class="btn" data-need="design" href="/?need=design#contact">Start my website</a>
     </div>
