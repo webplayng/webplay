@@ -6,8 +6,8 @@ CREATE TABLE IF NOT EXISTS plans (
   slug          VARCHAR(40)  NOT NULL UNIQUE,
   name          VARCHAR(60)  NOT NULL,
   tagline       VARCHAR(160) NOT NULL DEFAULT '',
-  price_naira   INT UNSIGNED NOT NULL,            -- per year
-  disk_mb       INT UNSIGNED NOT NULL,
+  price_naira   INT UNSIGNED NOT NULL,            -- per year; the site also shows it per month
+  disk_mb       INT UNSIGNED NULL,                -- NULL hides the disk space line
   bandwidth_gb  INT UNSIGNED NOT NULL,            -- per month
   db_count      INT UNSIGNED NOT NULL,
   email_count   INT UNSIGNED NOT NULL,

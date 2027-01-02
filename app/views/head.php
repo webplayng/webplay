@@ -12,6 +12,8 @@
 <?php endif ?>
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="<?= asset('img/app-icon.png') ?>">
 <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <script src="<?= asset('js/theme.js') ?>"></script>
 <link rel="stylesheet" href="<?= asset('css/site.css') ?>">

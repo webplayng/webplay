@@ -52,6 +52,19 @@
     });
   }
 
+  /* WhatsApp: the button opens a small card. Without JavaScript it goes straight to the chat. */
+  const wa = $('wa');
+  if (wa) {
+    const card = $('wa-card'), button = $('wa-btn');
+    const show = (on) => { card.hidden = !on; button.setAttribute('aria-expanded', on); };
+    button.setAttribute('role', 'button');
+    show(false);
+    button.onclick = (event) => { event.preventDefault(); show(card.hidden); };
+    button.onkeydown = (event) => { if (event.key === ' ') { event.preventDefault(); show(card.hidden); } };
+    document.addEventListener('click', (event) => { if (!wa.contains(event.target)) show(false); });
+    wa.addEventListener('keydown', (event) => { if (event.key === 'Escape') { show(false); button.focus(); } });
+  }
+
   /* Newsletter */
   const news = $('news');
   if (news) {

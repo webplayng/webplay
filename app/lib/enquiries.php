@@ -6,7 +6,7 @@ function interests(array $plans): array
 {
     $list = ['domain' => 'A domain name'];
     foreach ($plans as $p) {
-        $list[$p['slug']] = $p['name'] . ' hosting, ' . naira((int) $p['price_naira']) . ' a year';
+        $list[$p['slug']] = $p['name'] . ' hosting, ' . naira(monthly($p)) . ' a month';
     }
     return $list + [
         'transfer'  => 'Moving a domain to Webplay',
@@ -14,7 +14,6 @@ function interests(array $plans): array
         'dedicated' => 'Dedicated server',
         'reseller'  => 'Reseller hosting',
         'esim'      => 'eSIM',
-        'vpn'       => 'VPN',
         'email'     => 'Email for my business',
         'design'    => 'A new website',
         'software'  => 'Business management software',

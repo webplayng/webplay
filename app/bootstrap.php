@@ -7,6 +7,8 @@ const COMPANY = [
     'sales_link'    => 'tel:+2348139097050',
     'support'       => '+234 805 593 8262',
     'support_link'  => 'tel:+2348055938262',
+    // The number that opens when someone taps the WhatsApp button, without the plus sign.
+    'whatsapp'      => '2348139097050',
     'email'         => 'info@webplayng.net',
     'address'       => '61 Upper Adesuwa Road, Water Resources, G.R.A., Benin City, Edo State, Nigeria',
     'hours'         => 'Monday to Saturday, 8am to 5pm Nigerian time',

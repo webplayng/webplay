@@ -39,7 +39,7 @@ const FOOTER_MENU = [
         'Web Hosting'         => '/#hosting',
         'Professional Email'  => '/professional-email',
         'Web Development'     => '/#design',
-        'VPN'                 => '/#vpn',
+        'Reseller Hosting'    => '/#reseller',
     ],
     'Company' => [
         'About Us'         => '/about',

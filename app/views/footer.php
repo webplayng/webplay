@@ -14,7 +14,7 @@
       <?php endforeach ?>
       <div class="news" id="newsletter">
         <b>Newsletter</b>
-        <p>Tips and offers for your website, by email. Leave whenever you like.</p>
+        <p>Practical tips on websites, search and online sales, plus our latest offers. Leave whenever you like.</p>
         <form id="news" action="/newsletter" method="post">
           <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
           <span class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></span>
@@ -27,3 +27,11 @@
     <div class="foot-end"><p>© <?= date('Y') ?> <?= e(COMPANY['name']) ?>. All rights reserved.</p><button class="theme" type="button" id="theme" hidden><?= icon('moon') ?><span>Dark mode</span></button></div>
   </div>
 </footer>
+<div class="wa" id="wa">
+  <div class="wa-card" id="wa-card" hidden>
+    <b>Webplay</b>
+    <p>Hi! How can we help with your website, domain or email?</p>
+    <a class="btn" href="https://wa.me/<?= COMPANY['whatsapp'] ?>?text=<?= rawurlencode('Hi Webplay, I need help with ') ?>" target="_blank" rel="noopener">Start chat</a>
+  </div>
+  <a class="wa-btn" id="wa-btn" href="https://wa.me/<?= COMPANY['whatsapp'] ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><?= whatsapp_icon() ?></a>
+</div>

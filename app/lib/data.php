@@ -27,6 +27,12 @@ function plans(): array
     return query('SELECT * FROM plans WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
 }
 
+/** Plans are billed yearly and shown per month. */
+function monthly(array $plan): int
+{
+    return (int) round($plan['price_naira'] / 12);
+}
+
 function domain_extensions(): array
 {
     return query('SELECT * FROM domain_extensions WHERE is_active = 1 ORDER BY sort_order')->fetchAll();

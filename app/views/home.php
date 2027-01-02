@@ -3,7 +3,7 @@ $val = fn(string $key): string => e($form[$key] ?? '');
 $bad = fn(string $key): string => '<small class="error" id="error-' . $key . '">' . e($errors[$key] ?? '') . '</small>';
 $tags = fn(string $key): string => 'aria-describedby="error-' . $key . '"' . (isset($errors[$key]) ? ' aria-invalid="true"' : '');
 view('head', [
-    'title'       => 'Webplay | Intelligent web hosting, domains and email',
+    'title'       => 'Webplay | AI-powered web hosting, domains and email',
     'description' => 'Web hosting, domain names, email and websites for businesses and creators in Africa and around the world. Stay online, get found and earn more.',
 ]);
 ?>
@@ -19,8 +19,8 @@ view('head', [
   </picture>
   <div class="wrap">
     <div class="hero-text" id="find">
-      <h1>Put intelligence behind your website</h1>
-      <p>AI-assisted hosting for businesses and creators in Africa and around the world. Stay online, get found and earn more from your website.</p>
+      <h1>Grow your business with AI-powered web hosting</h1>
+      <p>Get a website that stays online, shows up when customers search and helps turn visits into sales. Our AI-powered tools handle the technical work, so businesses and creators in Africa and around the world can focus on growing.</p>
       <form class="finder" id="finder" action="/#find" method="get" role="search">
         <?= icon('search') ?>
         <input id="domain-box" name="domain" type="text" value="<?= e($typed) ?>" placeholder="Find your domain name" aria-label="Find your domain name" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" maxlength="253" required>
@@ -34,24 +34,25 @@ view('head', [
 
 <section class="services">
   <div class="wrap tiles">
-    <a href="#find" data-focus="domain-box"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Register the name you want</span></a>
-    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . naira((int) min(array_column($plans, 'price_naira'))) . ' a year' : 'Space for your website' ?></span></a>
-    <a href="/professional-email"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Use your own address</span></a>
-    <a href="#design"><img src="<?= asset('img/websites.webp') ?>" width="400" height="325" alt=""><b>Websites</b><span>Designed and built for you</span></a>
+    <a href="#find" data-focus="domain-box"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Find and register the right name for your business</span></a>
+    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . naira(min(array_map('monthly', $plans))) . ' a month, with a free .com.ng domain' : 'A home for your website and email' ?></span></a>
+    <a href="/professional-email"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Look professional with email on your own name</span></a>
+    <a href="#design"><img src="<?= asset('img/websites.webp') ?>" width="400" height="325" alt=""><b>Websites</b><span>Designed, built and launched for you</span></a>
   </div>
 </section>
 
 <section class="band grey" id="intelligence">
   <div class="wrap pair">
     <div>
-      <h2>A website that works as hard as you do</h2>
+      <h2>A website that works as hard as you do and helps your business get found</h2>
       <p class="lead">We are bringing AI into our services, with people still in charge, so you can spend your time on your business.</p>
+      <p class="lead">That includes search engine optimisation (SEO), the work that helps Google understand your pages. Clear wording, quick pages and the right keywords help you appear when people search for what you sell.</p>
       <a class="btn" href="#hosting">See hosting plans</a>
     </div>
     <ul class="aims">
-      <li><?= icon('pulse') ?><div><h3>Always available</h3><p>AI helps us spot trouble early, backed by our 99.9% uptime guarantee.</p></div></li>
-      <li><?= icon('search') ?><div><h3>Easy to find</h3><p>AI-assisted SEO helps customers and search engines understand what you offer.</p></div></li>
-      <li><?= icon('growth') ?><div><h3>Built to earn</h3><p>Clear pages and smarter marketing help turn more visitors into customers.</p></div></li>
+      <li><?= icon('pulse') ?><div><h3>Always available</h3><p>AI helps us spot trouble early, so your website stays open to customers day and night. It is backed by our 99.9% uptime guarantee.</p></div></li>
+      <li><?= icon('search') ?><div><h3>Easy to find</h3><p>AI-assisted SEO improves your titles, descriptions and content, so search engines can match you with the right customers.</p></div></li>
+      <li><?= icon('growth') ?><div><h3>Built to earn</h3><p>Clear pages and smarter marketing guide visitors towards calling, booking or buying from you.</p></div></li>
     </ul>
   </div>
 </section>
@@ -60,20 +61,24 @@ view('head', [
 <section class="band" id="hosting">
   <div class="wrap">
     <div class="head">
-      <h2>Simple hosting plans</h2>
-      <p>Every plan comes with a free domain name, cPanel and our 99.9% uptime guarantee.</p>
+      <h2>Hosting plans that grow with you, from your first website to your busiest</h2>
+      <p>Start with the space you need today and move up when you are ready. Every plan includes a free .com.ng domain, WordPress, cPanel and our 99.9% uptime guarantee.</p>
     </div>
     <div class="plans">
     <?php foreach ($plans as $p): ?>
       <article<?= $p['is_recommended'] ? ' class="best"' : '' ?>>
         <h3><?= e($p['name']) ?><?php if ($p['is_recommended']): ?> <em>Recommended</em><?php endif ?></h3>
         <p><?= e($p['tagline']) ?></p>
-        <p class="price"><?= naira((int) $p['price_naira']) ?><small> a year</small></p>
+        <p class="price"><?= naira(monthly($p)) ?><small>/month</small></p>
+        <p class="billed"><?= naira((int) $p['price_naira']) ?> billed yearly</p>
         <ul>
-          <li><?= icon('check') ?><span><b><?= disk_size((int) $p['disk_mb']) ?></b> disk space</span></li>
-          <li><?= icon('check') ?><span><b><?= (int) $p['bandwidth_gb'] ?> GB</b> monthly traffic</span></li>
+          <li><?= icon('check') ?><span>Free <b>.com.ng</b> domain</span></li>
+          <?php if ($p['disk_mb']): ?><li><?= icon('check') ?><span><b><?= disk_size((int) $p['disk_mb']) ?></b> disk space</span></li><?php endif ?>
+          <li><?= icon('check') ?><span><b><?= (int) $p['bandwidth_gb'] ?> GB</b> monthly bandwidth</span></li>
           <li><?= icon('check') ?><span><b><?= (int) $p['email_count'] ?></b> email addresses</span></li>
           <li><?= icon('check') ?><span><b><?= (int) $p['db_count'] ?></b> MySQL databases</span></li>
+          <li><?= icon('check') ?><span><b>WordPress</b> included</span></li>
+          <li><?= icon('check') ?><span><b>cPanel</b> control panel</span></li>
         </ul>
         <a class="btn<?= $p['is_recommended'] ? '' : ' line' ?>" data-need="<?= e($p['slug']) ?>" href="/?need=<?= e($p['slug']) ?>#contact">Choose <?= e($p['name']) ?></a>
       </article>
@@ -86,7 +91,10 @@ view('head', [
 <?php if ($clients): ?>
 <section class="band grey" id="clients">
   <div class="wrap">
-    <h2 class="center">Trusted by organizations &amp; companies worldwide</h2>
+    <div class="head center">
+      <h2>Trusted by organizations &amp; companies worldwide</h2>
+      <p>Banks, schools, ministries, lounges and travel companies are among the organizations that choose Webplay for their presence online.</p>
+    </div>
     <ul class="clients">
     <?php foreach ($clients as $c): ?>
       <li><?php if ($c['logo']): ?><img src="<?= asset('img/clients/' . $c['logo']) ?>" alt="<?= e($c['name']) ?>" loading="lazy"><?php else: /* placeholder until there is a logo file */ ?><i aria-hidden="true"><?= e(initials($c['name'])) ?></i><span><?= e($c['name']) ?></span><?php endif ?></li>
@@ -100,8 +108,8 @@ view('head', [
   <div class="wrap pair">
     <img class="photo" src="<?= asset('img/web-design.webp') ?>" width="1000" height="750" alt="A shop owner working on a laptop" loading="lazy">
     <div>
-      <h2>No website yet? We will build it for you</h2>
-      <p class="lead">Get a 5 to 7 page website in about 3 days for <?= naira(25000) ?>, ready for you to update yourself.</p>
+      <h2>No website yet? We will design, build and launch it for you</h2>
+      <p class="lead">Tell us about your business and we will create a 5 to 7 page website in about 3 days, for <?= naira(25000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
       <ul class="ticks"><li><?= icon('check') ?>Company email addresses</li><li><?= icon('check') ?>Contact form</li><li><?= icon('check') ?>Facebook page</li><li><?= icon('check') ?>Basic SEO</li></ul>
       <a class="btn" data-need="design" href="/?need=design#contact">Start my website</a>
     </div>
@@ -112,22 +120,9 @@ view('head', [
   <div class="wrap pair flip">
     <img class="photo" src="<?= asset('img/reseller-photo.webp') ?>" width="1000" height="750" alt="Someone on a call while working at a laptop" loading="lazy">
     <div>
-      <h2>Sell hosting under your own name</h2>
-      <p class="lead">Get your own cPanel reseller account, set your own prices and look after your own customers.</p>
+      <h2>Start your own hosting business and sell under your own name</h2>
+      <p class="lead">Ideal for web designers, agencies and anyone who already looks after websites for other people. You get your own cPanel reseller account, choose your plans, set your prices and keep your own customers, while we look after the servers.</p>
       <a class="btn" data-need="reseller" href="/?need=reseller#contact">Ask about reselling</a>
-    </div>
-  </div>
-</section>
-
-<section class="band flush" id="vpn">
-  <div class="wrap">
-    <div class="promo">
-      <div>
-        <h2>Browse in private with a VPN</h2>
-        <p>Encrypt your connection at home, at work and on public Wi-Fi.</p>
-        <a class="btn white" data-need="vpn" href="/?need=vpn#contact">Ask about VPN</a>
-      </div>
-      <img src="<?= asset('img/vpn.webp') ?>" width="400" height="325" alt="" loading="lazy">
     </div>
   </div>
 </section>
@@ -135,8 +130,8 @@ view('head', [
 <section class="band dark">
   <div class="wrap pair">
     <div>
-      <h2>Hosting with people you can call</h2>
-      <p class="lead">If something goes wrong with your website or email, call our support line and talk to a person.</p>
+      <h2>AI-powered hosting, backed by real people you can call</h2>
+      <p class="lead">Technology does a lot of the work, but some things need a conversation. If something goes wrong with your website, domain or email, call our support line and talk to a person who can help.</p>
       <a class="btn" href="<?= COMPANY['support_link'] ?>"><?= icon('phone') ?><?= COMPANY['support'] ?></a>
     </div>
     <dl>
@@ -150,7 +145,7 @@ view('head', [
 
 <section class="band" id="questions">
   <div class="wrap pair top">
-    <div><h2>Common questions</h2><p class="lead">Need something else? <a class="text" href="#contact">Send us a message</a>.</p></div>
+    <div><h2>Common questions about domains, hosting and getting started</h2><p class="lead">New to all this? These answers cover what most people ask before they buy. If yours is not here, <a class="text" href="#contact">send us a message</a>.</p></div>
     <div class="faqs">
     <?php foreach ($faqs as $i => $f): ?>
       <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($f['question']) ?><?= icon('plus') ?></summary><p><?= e($f['answer']) ?></p></details>
@@ -162,8 +157,8 @@ view('head', [
 <section class="band grey" id="contact">
   <div class="wrap pair top">
     <div>
-      <h2>Talk to us</h2>
-      <p class="lead">Send the form or call. We are here <?= COMPANY['hours'] ?>.</p>
+      <h2>Talk to us about your website, domain or email</h2>
+      <p class="lead">Tell us what you want to do and we will recommend the right option for your budget. We are here <?= COMPANY['hours'] ?>.</p>
       <ul class="lines">
         <li><span>Sales</span><a href="<?= COMPANY['sales_link'] ?>"><?= COMPANY['sales'] ?></a></li>
         <li><span>Support</span><a href="<?= COMPANY['support_link'] ?>"><?= COMPANY['support'] ?></a></li>
