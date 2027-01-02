@@ -46,7 +46,21 @@ function envelope(){const g=G(box(3.3,2.2,.42,.16,C.white,0,0,0));
  g.add(mesh(new T.ExtrudeGeometry(p,{depth:.08,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:5}),C.em,0,-.02,.22));
  const b=mesh(new T.CylinderGeometry(.5,.5,.22,48),C.lime,1.55,1.05,.35);b.rotation.x=Math.PI/2;g.add(b);
  const t=(x,y,r,l)=>{const k=box(.12,l,.12,.05,C.white,1.55+x,1.05+y,.5);k.rotation.z=r;g.add(k)};t(-.13,-.05,.75,.26);t(.1,.02,-.7,.46);return g}
+function plate(txt,w,m,ink){const h=.95,g=G(box(w,h,.34,.16,m,0,0,0)),c=document.createElement('canvas');c.width=600*w;c.height=600*h;const x=c.getContext('2d');
+ x.fillStyle=ink;x.font='800 330px I';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,c.width/2,c.height/2+6);
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const f=mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6}),0,0,.176);f.castShadow=false;g.add(f);return g}
+function sweep(R,a,b,m){const c=new T.EllipseCurve(0,0,R,R,a,b,b<a),p=c.getPoints(60).map(q=>new T.Vector3(q.x,q.y,0));const g=G(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p),80,.15,20),m),mesh(new T.SphereGeometry(.15,24,16),m,p[0].x,p[0].y,0));
+ const e=p[60],d=e.clone().sub(p[59]).normalize(),k=mesh(new T.ConeGeometry(.42,.72,40),m,e.x+d.x*.25,e.y+d.y*.25,0);k.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);g.add(k);return g}
+function record(){const w=3.1,h=3.7,g=G(box(w,h,.3,.18,C.white,0,0,0)),c=document.createElement('canvas');c.width=1000;c.height=1000*h/w;const x=c.getContext('2d');const r=(q,X,Y,W,H,R)=>{x.fillStyle=q;x.beginPath();x.roundRect(X,Y,W,H,R);x.fill()};
+ r('#1f8a55',90,100,820,250,50);x.fillStyle='#fff';x.font='800 120px I';x.textBaseline='middle';x.fillText('yourname.ng',150,228,700);
+ [0,1,2,3].forEach(i=>{const y=440+i*175;r(['#84c225','#2a2d30','#1f8a55','#2a2d30'][i],100,y,84,84,26);r('#2a2d30',230,y+4,[420,520,360,470][i],32,16);r('#c6d0ca',230,y+54,[600,440,560,380][i],24,12)});
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const f=mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,envMapIntensity:.6}),0,0,.156);f.castShadow=false;g.add(f);return g}
+function lens(){const g=G(mesh(new T.TorusGeometry(.88,.15,24,96),C.lime),mesh(new T.CylinderGeometry(.13,.17,1.35,32),C.deep,1.12,-1.12,0));g.children[1].rotation.z=Math.PI/4;
+ const l=mesh(new T.CylinderGeometry(.86,.86,.06,64),new T.MeshPhysicalMaterial({color:'#dff5e6',transparent:true,opacity:.34,roughness:.05}));l.rotation.x=Math.PI/2;l.castShadow=l.receiveShadow=false;l.renderOrder=5;l.material.depthWrite=false;g.add(l);return g}
 const S={
+ 'domains-large'(){const g=globe(1.5);g.position.set(0,1.0,0);const a=plate('.ng',1.75,C.lime,'#1a211d');a.position.set(-1.55,.1,1.35);a.rotation.set(-.05,.25,.05);const b=plate('.com',2.1,C.ink,'#ffffff');b.position.set(1.5,1.95,.95);b.rotation.set(0,-.22,-.05);const d=plate('.com.ng',2.9,C.white,'#1f8a55');d.scale.setScalar(.82);d.position.set(1.25,-.08,1.75);d.rotation.set(-.05,-.15,.02);return[G(g,a,b,d),[0,2.0,13],[.15,.95,0],960,780,24,-.55]},
+ 'whois-large'(){const r=record();r.position.set(-.35,1.35,0);r.rotation.set(-.06,.32,.03);const l=lens();l.position.set(1.15,.75,1.5);l.rotation.set(0,-.1,0);return[G(r,l),[0,2.0,13.6],[.45,1.05,0],960,780,24,-.58]},
+ 'transfer-large'(){const a=servers([C.white,C.ink]);a.position.set(-1.75,-.05,0);a.rotation.y=.35;a.scale.setScalar(.72);const b=servers([C.ink,C.em,C.lime]);b.position.set(1.65,-.05,0);b.rotation.y=-.35;b.scale.setScalar(.84);const g=globe(.62);g.position.set(-.35,2.25,.5);const w=sweep(1.6,Math.PI*.95,Math.PI*.17,C.em);w.position.set(-.15,2.1,.3);return[G(a,b,g,w),[0,2.3,13.6],[.12,1.5,0],960,780,24,-.42]},
  email(){const s=envelope();s.position.y=1.55;s.rotation.set(-.08,-.42,0);return[s,[0,2.4,10.4],[0,1.45,0],640,520,24,-.05]},
  hero(){const s=servers([C.ink,C.white,C.em,C.lime]);s.position.set(1.75,-1.9,-1.5);s.rotation.y=-.25;s.scale.setScalar(1.12);
   const b=browser(4.3,2.9,'yourname.ng');b.position.set(-.85,.15,1.1);b.rotation.set(-.06,.32,.04);

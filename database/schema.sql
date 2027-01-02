@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS plans (
 
 CREATE TABLE IF NOT EXISTS domain_extensions (
   ext          VARCHAR(30)  NOT NULL PRIMARY KEY,  -- without the first dot: com, com.ng
+  tagline      VARCHAR(160) NOT NULL DEFAULT '',   -- who it suits, for the Domain Registration page
   rdap_url     VARCHAR(200) NOT NULL,              -- the registry's public lookup address
   price_naira  INT UNSIGNED NULL,                  -- per year; NULL hides the price
   sort_order   INT          NOT NULL DEFAULT 0,
@@ -29,6 +30,7 @@ CREATE TABLE IF NOT EXISTS faqs (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   question   VARCHAR(200) NOT NULL UNIQUE,
   answer     TEXT         NOT NULL,
+  page       VARCHAR(20)  NOT NULL DEFAULT 'home',  -- home, domains, transfer or whois
   sort_order INT          NOT NULL DEFAULT 0,
   is_active  TINYINT(1)   NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -48,8 +50,16 @@ CREATE TABLE IF NOT EXISTS enquiries (
 CREATE TABLE IF NOT EXISTS domain_cache (
   domain     VARCHAR(253) NOT NULL PRIMARY KEY,
   status     ENUM('available','taken') NOT NULL,
+  record     TEXT NULL,                        -- owner, dates and so on, as JSON
   checked_at DATETIME NOT NULL,
   KEY (checked_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Where to look up extensions we don't sell, such as .africa. Filled in by the site once a week from IANA.
+CREATE TABLE IF NOT EXISTS whois_servers (
+  tld        VARCHAR(63)  NOT NULL PRIMARY KEY,
+  rdap_url   VARCHAR(200) NOT NULL,
+  checked_at DATETIME     NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Limits how often one visitor can search or send the form.

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 const DOMAIN_CACHE_MINUTES = 10;
+const TOO_MANY_SEARCHES = ['error' => 'That was a lot of searches. Please wait a minute and try again.', 'limited' => true];
 
 /**
  * Checks a name against every extension we sell.
@@ -16,34 +17,23 @@ function search_domains(string $input): array
         return $parsed;
     }
     ['name' => $name, 'ext' => $typed] = $parsed;
+    // Someone typed an ending that is not in our list, such as .africa: check that one too, without a price.
+    $other = substr(strrchr(tidy_domain($input), '.') ?: '', 1);
+    if ($typed === null && tidy_domain($input) === "$name.$other" && ($server = whois_server($other))) {
+        $extensions[] = ['ext' => $other, 'rdap_url' => $server, 'price_naira' => null, 'sort_order' => 0];
+        $typed = $other;
+    }
 
     // The extension the visitor typed goes first.
     usort($extensions, fn($a, $b) => ($b['ext'] === $typed) <=> ($a['ext'] === $typed) ?: $a['sort_order'] <=> $b['sort_order']);
 
-    $known = [];
-    $lookups = [];
-    $fresh = date('Y-m-d H:i:s', time() - DOMAIN_CACHE_MINUTES * 60);
+    $urls = [];
     foreach ($extensions as $x) {
-        $domain = $name . '.' . $x['ext'];
-        $cached = query('SELECT status FROM domain_cache WHERE domain = ? AND checked_at >= ?', [$domain, $fresh])->fetchColumn();
-        if ($cached) {
-            $known[$domain] = $cached;
-        } else {
-            $lookups[$domain] = $x['rdap_url'] . 'domain/' . $domain;
-        }
+        $urls[$name . '.' . $x['ext']] = $x['rdap_url'] . 'domain/' . $name . '.' . $x['ext'];
     }
-
-    if ($lookups) {
-        if (!within_limit('domain', 15, 1)) {
-            return ['error' => 'That was a lot of searches. Please wait a minute and try again.', 'limited' => true];
-        }
-        foreach (ask_registries($lookups) as $domain => $status) {
-            $known[$domain] = $status;
-            if ($status !== 'unknown') {
-                query('REPLACE INTO domain_cache (domain, status, checked_at) VALUES (?,?,?)', [$domain, $status, date('Y-m-d H:i:s')]);
-            }
-        }
-        query('DELETE FROM domain_cache WHERE checked_at < ?', [$fresh]);
+    $known = look_up($urls);
+    if ($known === null) {
+        return TOO_MANY_SEARCHES;
     }
 
     $results = [];
@@ -51,21 +41,26 @@ function search_domains(string $input): array
         $domain = $name . '.' . $x['ext'];
         $results[] = [
             'domain' => $domain,
-            'status' => $known[$domain],
+            'status' => $known[$domain]['status'],
             'price'  => $x['price_naira'] === null ? null : ['ngn' => naira((int) $x['price_naira']), 'usd' => dollars((float) $x['price_naira'])],
         ];
     }
     return ['name' => $name, 'results' => $results];
 }
 
+/** Turns "https://www.My-Shop.com.ng/page" into "my-shop.com.ng". */
+function tidy_domain(string $input): string
+{
+    $text = preg_replace('~\s+~', '', strtolower($input));
+    $text = preg_replace('~^[a-z]+://~', '', $text);
+    $text = preg_replace('~[/?#:].*$~s', '', $text);
+    return preg_replace('~^www\.~', '', rtrim($text, '.'));
+}
+
 /** Turns "https://www.My-Shop.com.ng/page" into name "my-shop" and ext "com.ng". */
 function parse_domain(string $input, array $extensions): array
 {
-    $text = strtolower(trim($input));
-    $text = preg_replace('~^[a-z]+://~', '', $text);
-    $text = preg_replace('~[/?#].*$~s', '', $text);
-    $text = preg_replace('~^www\.~', '', $text);
-    $text = preg_replace('~\s+~', '', $text);
+    $text = tidy_domain($input);
 
     $ext = null;
     usort($extensions, fn($a, $b) => strlen($b) <=> strlen($a)); // try com.ng before ng
@@ -76,7 +71,7 @@ function parse_domain(string $input, array $extensions): array
             break;
         }
     }
-    // An extension we don't sell, such as .xyz: search the name on the ones we do.
+    // An extension that is not in our list: search the name on the ones that are.
     if ($ext === null && str_contains($text, '.')) {
         $text = strstr($text, '.', true);
     }
@@ -123,12 +118,46 @@ function ask_registries(array $urls): array
 
     $answers = [];
     foreach ($handles as $domain => $h) {
+        $record = json_decode((string) curl_multi_getcontent($h), true);
         $answers[$domain] = match (curl_getinfo($h, CURLINFO_RESPONSE_CODE)) {
-            200     => 'taken',
-            404     => 'available',
-            default => 'unknown',
+            200     => ['status' => 'taken', 'record' => is_array($record) ? read_record($record) : null],
+            404     => ['status' => 'available', 'record' => null],
+            default => ['status' => 'unknown', 'record' => null],
         };
         curl_multi_remove_handle($multi, $h);
     }
     return $answers;
+}
+
+/**
+ * Status and public record of each domain, from the saved answers or the registries.
+ * Takes domain => lookup address. Returns null when the visitor has searched too often.
+ */
+function look_up(array $urls): ?array
+{
+    $fresh = date('Y-m-d H:i:s', time() - DOMAIN_CACHE_MINUTES * 60);
+    $known = [];
+    foreach ($urls as $domain => $url) {
+        $saved = query('SELECT status, record FROM domain_cache WHERE domain = ? AND checked_at >= ?', [$domain, $fresh])->fetch();
+        if ($saved) {
+            $known[$domain] = ['status' => $saved['status'], 'record' => json_decode($saved['record'] ?? 'null', true)];
+            unset($urls[$domain]);
+        }
+    }
+    if (!$urls) {
+        return $known;
+    }
+    if (!within_limit('domain', 15, 1)) {
+        return null;
+    }
+    foreach (ask_registries($urls) as $domain => $answer) {
+        $known[$domain] = $answer;
+        if ($answer['status'] !== 'unknown') {
+            query('REPLACE INTO domain_cache (domain, status, record, checked_at) VALUES (?,?,?,?)', [
+                $domain, $answer['status'], $answer['record'] ? json_encode($answer['record'], JSON_INVALID_UTF8_SUBSTITUTE) : null, date('Y-m-d H:i:s'),
+            ]);
+        }
+    }
+    query('DELETE FROM domain_cache WHERE checked_at < ?', [$fresh]);
+    return $known;
 }

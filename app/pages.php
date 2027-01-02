@@ -4,7 +4,7 @@ declare(strict_types=1);
 // The top menu. Each item is label => address. "/#..." goes to a part of the home page.
 const MENU = [
     'Domains' => [
-        'Domain Registration' => '/#find',
+        'Domain Registration' => '/domains',
         'Domain Transfer'     => '/domain-transfer',
         'Whois Search'        => '/whois',
     ],
@@ -35,7 +35,7 @@ const MENU = [
 
 const FOOTER_MENU = [
     'Services' => [
-        'Domain Registration' => '/#find',
+        'Domain Registration' => '/domains',
         'Web Hosting'         => '/#hosting',
         'Professional Email'  => '/professional-email',
         'Web Development'     => '/#design',
@@ -56,11 +56,23 @@ const FOOTER_MENU = [
     ],
 ];
 
+// Searches that run without reloading the page: address => [function, view that shows the answer].
+const LOOKUPS = [
+    '/api/domains'  => ['search_domains', 'domain-results'],
+    '/api/whois'    => ['whois', 'whois-results'],
+    '/api/transfer' => ['transfer_check', 'transfer-results'],
+];
+
+// The Domains pages: address => [view, search function, choice in the contact form].
+const DOMAIN_PAGES = [
+    '/domains'         => ['domains', 'search_domains', 'domain'],
+    '/domain-transfer' => ['transfer', 'transfer_check', 'transfer'],
+    '/whois'           => ['whois', 'whois', 'domain'],
+];
+
 // Pages that are in the menus but not built yet: address => [title, text, choice in the contact form].
 // Remove a line here once its real page exists.
 const UPCOMING = [
-    'domain-transfer'    => ['Domain Transfer', 'Want to move a domain to Webplay? Tell us the name and we will guide you through it.', 'transfer'],
-    'whois'              => ['Whois Search', 'Want to know who owns a domain? Send us the name and we will look it up for you.', 'other'],
     'vps'                => ['VPS', 'Tell us what you plan to run and we will recommend a virtual server.', 'vps'],
     'dedicated-server'   => ['Dedicated Server', 'Tell us what you plan to run and we will recommend a server of your own.', 'dedicated'],
     'esim'               => ['eSIM', 'Tell us where you are going and we will let you know what we can offer.', 'esim'],

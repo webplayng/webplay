@@ -29,15 +29,20 @@ For a subdomain, keep `app/` beside that subdomain's folder in the same way.
 
 - **Hosting plans and prices:** the `plans` table. Prices are in naira a year.
 - **Domain extensions and prices:** the `domain_extensions` table. An empty price is not shown.
-- **Questions and answers:** the `faqs` table.
+- **Questions and answers:** the `faqs` table. Its `page` column says where each one appears: `home`, `domains`, `transfer` or `whois`.
 - **Dollar prices:** naira price plus 15%, converted at the market rate, which the site refreshes once a day (free public data, saved in `exchange_rate`). To set your own rate, use `naira_per_dollar` in `app/config.php`. The 15% is in `app/lib/currency.php`.
 - **Who sees naira:** visitors with a Nigerian internet address. Everyone can change it with the switch. Refresh the address list yearly with `tools/update-nigeria-ips.php`.
+- **Header and footer:** every page includes the same two files, `app/views/header.php` and `app/views/footer.php`, so one change shows everywhere.
 - **Menus:** `app/pages.php`. It also lists the pages that are not built yet.
 - **Client logos:** put the picture in `public/assets/img/clients/` and its file name in the `clients` table. Clients without one show a placeholder.
 - **Newsletter sign-ups:** the `subscribers` table.
 - **Messages from the contact form:** the `enquiries` table.
 - **Web design price:** `app/views/home.php`, and the answer about it in `faqs`.
 - **Colours:** the first lines of `public/assets/css/site.css`.
+
+## How the domain searches work
+
+The site asks the official registries directly (RDAP, the replacement for whois), so it needs no key or paid service and does not depend on WHMCS. `app/lib/domains.php` checks the extensions in `domain_extensions`. `app/lib/whois.php` reads the details and runs the transfer check. Whois Search also covers extensions we don't sell, using IANA's list of registries, which is saved in `whois_servers` and refreshed weekly. Answers are kept for 10 minutes, and each visitor can make 15 searches a minute.
 
 ## Run it on your computer
 

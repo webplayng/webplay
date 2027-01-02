@@ -26,4 +26,5 @@ require __DIR__ . '/lib/helpers.php';
 require __DIR__ . '/lib/data.php';
 require __DIR__ . '/lib/currency.php';
 require __DIR__ . '/lib/domains.php';
+require __DIR__ . '/lib/whois.php';
 require __DIR__ . '/lib/enquiries.php';

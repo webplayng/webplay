@@ -23,10 +23,14 @@ if (in_array($get('currency'), CURRENCIES, true)) {
 }
 
 try {
-    if ($path === '/api/domains') {
+    // The searches, as finished HTML for site.js to place in the page.
+    if (isset(LOOKUPS[$path])) {
         session_write_close(); // let other requests from this visitor run meanwhile
-        $found = search_domains($get('domain'));
-        json_out($found, isset($found['limited']) ? 429 : (isset($found['error']) ? 422 : 200));
+        [$search, $template] = LOOKUPS[$path];
+        $found = $search($get('domain'));
+        ob_start();
+        view($template, ['search' => $found]);
+        json_out(['html' => ob_get_clean()], isset($found['limited']) ? 429 : (isset($found['error']) ? 422 : 200));
     }
 
     if ($path === '/index.php') {
@@ -46,6 +50,18 @@ try {
     if (isset(UPCOMING[ltrim($path, '/')])) {
         [$title, $text, $need] = UPCOMING[ltrim($path, '/')];
         view('coming', ['title' => $title, 'text' => $text, 'need' => $need]);
+        exit;
+    }
+
+    if (isset(DOMAIN_PAGES[$path])) {
+        [$name, $search, $need] = DOMAIN_PAGES[$path];
+        view($name, [
+            'extensions' => domain_extensions(),
+            'faqs'       => faqs($name),
+            'typed'      => $get('domain'),
+            'search'     => $get('domain') === '' ? null : $search($get('domain')),
+            'contact'    => ['interests' => interests(plans()), 'form' => ['interest' => $need], 'errors' => [], 'sent' => false],
+        ]);
         exit;
     }
 

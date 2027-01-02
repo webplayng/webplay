@@ -39,9 +39,9 @@ function domain_extensions(): array
 }
 
 /** Write a price in an answer as {25000}. It is shown in the visitor's currency. */
-function faqs(): array
+function faqs(string $page = 'home'): array
 {
-    $faqs = query('SELECT question, answer FROM faqs WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
+    $faqs = query('SELECT question, answer FROM faqs WHERE is_active = 1 AND page = ? ORDER BY sort_order', [$page])->fetchAll();
     foreach ($faqs as &$f) {
         $f['html'] = preg_replace_callback('~\{(\d+)\}~', fn($m) => price((float) $m[1]), e($f['answer']));
     }

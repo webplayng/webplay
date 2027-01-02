@@ -99,52 +99,61 @@
       if (error) $('news-email').focus(); else news.reset();
     };
   }
-  if (!$('finder')) return;
-
-  /* Domain search. The rows match app/views/domain-results.php. */
-  const box = $('domain-box'), results = $('results');
-  const stateText = { available: 'Available', taken: 'Already taken', unknown: 'Could not check just now' };
-  const problem = (text) => results.replaceChildren(make('p', 'note bad', text));
-  let latest = 0;
-
-  $('finder').onsubmit = async (event) => {
-    event.preventDefault();
-    const turn = ++latest;
-    $('exts').hidden = true;
-    results.replaceChildren(make('p', 'note busy', 'Checking who owns it…'));
+  /* Searches: domains, whois and transfer. The server sends the finished rows. */
+  const ask = async (address, domain) => {
     try {
-      const reply = await fetch('/api/domains?domain=' + encodeURIComponent(box.value), { headers: { Accept: 'application/json' } });
+      const reply = await fetch(address + '?domain=' + encodeURIComponent(domain), { headers: { Accept: 'application/json' } });
       const data = await reply.json();
-      if (turn !== latest) return; // a newer search has started
-      if (data.error) return problem(data.error);
-      const list = make('ul', 'rows');
-      for (const r of data.results) {
-        const row = make('li', r.status), what = make('span', 'what');
-        what.append(make('b', '', r.domain), make('span', 'state', stateText[r.status]));
-        row.append(what);
-        if (r.status !== 'taken') {
-          if (r.price) {
-            const price = make('span', 'price');
-            price.append(make('span', 'ngn', r.price.ngn), make('span', 'usd', r.price.usd));
-            price.append(make('small', '', '/year'));
-            row.append(price);
-          }
-          const link = make('a', 'btn small', r.status === 'available' ? 'Get it' : 'Ask us');
-          link.href = '/?need=domain&for=' + encodeURIComponent(r.domain) + '#contact';
-          link.dataset.need = 'domain';
-          link.dataset.domain = r.domain;
-          row.append(link);
-        }
-        list.append(row);
-      }
-      results.replaceChildren(list);
+      if (data.html) return data.html;
+      return '<p class="note bad">' + data.error + '</p>';
     } catch (e) {
-      if (turn === latest) problem('We could not reach the search. Check your connection and try again.');
+      return '<p class="note bad">We could not reach the search. Check your connection and try again.</p>';
     }
   };
+  const finder = $('finder');
+  if (finder) {
+    const box = $('domain-box'), results = $('results');
+    let latest = 0;
+    finder.onsubmit = async (event) => {
+      event.preventDefault();
+      const turn = ++latest;
+      if ($('exts')) $('exts').hidden = true;
+      results.innerHTML = '<p class="note busy">Checking the registry…</p>';
+      const html = await ask(finder.dataset.lookup, box.value);
+      if (turn === latest) results.innerHTML = html; // otherwise a newer search has started
+    };
+
+    /* "Whois" beside a taken name opens its record in place */
+    results.addEventListener('click', async (event) => {
+      const link = event.target.closest('[data-whois]');
+      if (!link || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const row = link.closest('li');
+      const shown = row.querySelector('.record');
+      if (shown) { shown.remove(); link.textContent = 'Whois'; return; }
+      const record = make('div', 'record');
+      record.append(make('p', 'note busy', 'Opening the record…'));
+      row.append(record);
+      link.textContent = 'Close';
+      record.innerHTML = await ask('/api/whois', link.dataset.whois);
+    });
+
+    /* "Search .ng names" puts that ending first, and searches if a name is already typed */
+    for (const link of document.querySelectorAll('[data-ending]')) {
+      link.onclick = (event) => {
+        event.preventDefault();
+        const name = box.value.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('.')[0];
+        box.placeholder = 'yourname.' + link.dataset.ending;
+        scrollTo({ top: 0 });
+        box.focus({ preventScroll: true });
+        if (name) { box.value = name + '.' + link.dataset.ending; finder.requestSubmit(); }
+      };
+    }
+  }
 
   /* Order buttons fill in the contact form */
   const form = $('enquiry');
+  if (!form) return;
   document.addEventListener('click', (event) => {
     const focus = event.target.closest('[data-focus]');
     if (focus) {
