@@ -318,6 +318,11 @@ li>.icon{color:var(--text-green);width:18px;height:18px}
 .wa-card p{margin:10px 0 14px;padding:11px 13px;border-radius:10px;background:var(--grey);font-size:15px}
 .wa-card .btn{width:100%}
 
+.setup .card{width:min(560px,100% - 40px);margin-inline:auto}
+.setup h1{font-size:28px;margin-bottom:10px}
+.setup p{color:var(--soft);margin-bottom:18px}
+.setup .checks{margin:12px 0 20px}
+
 .plain{min-height:60vh;display:grid;align-items:center}
 .plain h1{margin:40px 0 14px}
 .plain p{max-width:34em;font-size:17px;margin-bottom:24px;color:var(--soft)}

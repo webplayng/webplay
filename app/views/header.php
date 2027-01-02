@@ -1,7 +1,7 @@
-<?php $here = fn(string $href): string => $href === parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ? ' aria-current="page"' : '' ?>
+<?php $here = fn(string $href): string => $href === basename($_SERVER['SCRIPT_NAME']) ? ' aria-current="page"' : '' ?>
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="/"><?php view('logo') ?></a>
+    <a class="brand" href="./"><?php view('logo') ?></a>
     <nav class="links" aria-label="Main">
     <?php foreach (MENU as $group => $items): ?>
       <div class="drop">
@@ -11,7 +11,7 @@
     <?php endforeach ?>
     </nav>
     <?php view('currency-switch') ?>
-    <a class="btn" href="/client-login">Client Login</a>
+    <a class="btn" href="client-login.php">Client Login</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><?= icon('menu') ?></summary>
       <nav aria-label="Phone menu">

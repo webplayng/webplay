@@ -17,7 +17,7 @@ $tags = fn(string $key): string => 'aria-describedby="error-' . $key . '"' . (is
     </div>
     <div class="card">
       <div id="sent" tabindex="-1"<?= $sent ? '' : ' hidden' ?>><span class="tick"><?= icon('check') ?></span><h3>We have your message.</h3><p>Someone will reply by email or phone during office hours.</p></div>
-      <form id="enquiry" action="/#contact" method="post"<?= $sent ? ' hidden' : '' ?>>
+      <form id="enquiry" action="./#contact" method="post"<?= $sent ? ' hidden' : '' ?>>
         <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
         <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <p class="note bad" id="error-form" role="alert"<?= isset($errors['form']) ? '' : ' hidden' ?>><?= e($errors['form'] ?? '') ?></p>

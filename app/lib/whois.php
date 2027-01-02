@@ -3,9 +3,13 @@ declare(strict_types=1);
 
 const WHOIS_SERVER_LIST = 'https://data.iana.org/rdap/dns.json'; // the official list of registries
 
+// The registries' older text lookups, used when the modern one does not answer.
+const WHOIS_BACKUP = ['ng' => 'whois.nic.net.ng:43'];
+
 // What the registries call each status, and what we call it.
 const DOMAIN_STATUS = [
     'active'                     => 'Active',
+    'ok'                         => 'Active',
     'locked'                     => 'Locked',
     'client transfer prohibited' => 'Locked against transfer',
     'server transfer prohibited' => 'Locked against transfer by the registry',
@@ -132,6 +136,65 @@ function read_record(array $rdap): array
         'status'      => array_values(array_filter($list($rdap['status'] ?? null), 'is_string')),
         'nameservers' => array_values(array_unique(array_filter($names))),
     ];
+}
+
+/** Asks an older whois server about one domain. Returns null when it can't be reached. */
+function ask_whois(string $server, string $domain): ?array
+{
+    $line = @stream_socket_client('tcp://' . $server, $code, $problem, 4);
+    if (!$line) {
+        return null;
+    }
+    stream_set_timeout($line, 5);
+    fwrite($line, $domain . "\r\n");
+    $text = (string) stream_get_contents($line, 65536);
+    fclose($line);
+    return read_whois($text);
+}
+
+/** Reads a text whois answer. Gives the same kind of answer as ask_registries(). */
+function read_whois(string $text): array
+{
+    if (preg_match('~no object found|^\s*domain status:\s*available|^\s*(domain )?not found~im', $text)) {
+        return ['status' => 'available', 'record' => null];
+    }
+    $found = [];
+    preg_match_all('~^[ \t]*([A-Za-z/ ]+?):[ \t]*(\S[^\r\n]*?)[ \t]*\r?$~m', $text, $lines, PREG_SET_ORDER);
+    foreach ($lines as [, $label, $value]) {
+        $found[strtolower($label)][] = $value;
+    }
+    $first = function (string ...$labels) use ($found): string {
+        foreach ($labels as $label) {
+            if (isset($found[$label])) {
+                return $found[$label][0];
+            }
+        }
+        return '';
+    };
+    if ($first('creation date', 'registrar', 'sponsoring registrar') === '') {
+        return ['status' => 'unknown', 'record' => null];
+    }
+
+    // Shaped like a modern answer, so that read_record() hides private details in the same way.
+    $person = fn(string $role, string $name, string $company = '', string $country = ''): array => [
+        'roles'      => [$role],
+        'vcardArray' => ['vcard', [['fn', [], 'text', $name], ['org', [], 'text', $company], ['adr', ['cc' => $country], 'text', []]]],
+    ];
+    // "clientTransferProhibited https://icann.org/epp" becomes "client transfer prohibited".
+    $status = fn(string $s): string => strtolower(preg_replace('~(?<=[a-z])(?=[A-Z])~', ' ', strtok($s, ' ')));
+    return ['status' => 'taken', 'record' => read_record([
+        'status'      => array_map($status, $found['domain status'] ?? []),
+        'nameservers' => array_map(fn($n) => ['ldhName' => $n], $found['name server'] ?? []),
+        'events'      => [
+            ['eventAction' => 'registration', 'eventDate' => $first('creation date')],
+            ['eventAction' => 'last changed', 'eventDate' => $first('updated date')],
+            ['eventAction' => 'expiration', 'eventDate' => $first('registry expiry date', 'registrar registration expiration date')],
+        ],
+        'entities'    => [
+            $person('registrar', $first('sponsoring registrar', 'registrar')),
+            $person('registrant', $first('registrant name'), $first('registrant organization'), $first('registrant country')),
+        ],
+    ])];
 }
 
 /** Checks whether a domain is ready to move. Adds 'checks' as [passed, title, what to do] to the whois answer. */

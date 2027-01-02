@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="/"><?php view('logo') ?></a>
+        <a class="brand" href="./"><?php view('logo') ?></a>
         <ul>
           <li><?= icon('phone') ?><a href="<?= COMPANY['phone_link'] ?>"><?= COMPANY['phone'] ?></a></li>
           <li><?= icon('mail') ?><a href="mailto:<?= COMPANY['email'] ?>"><?= COMPANY['email'] ?></a></li>
@@ -15,7 +15,7 @@
       <div class="news" id="newsletter">
         <b>Newsletter</b>
         <p>Practical tips on websites, search and online sales, plus our latest offers. Leave whenever you like.</p>
-        <form id="news" action="/newsletter" method="post">
+        <form id="news" action="newsletter.php" method="post">
           <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
           <span class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></span>
           <input id="news-email" name="email" type="email" placeholder="Your email address" aria-label="Your email address" maxlength="190" autocomplete="email" required>

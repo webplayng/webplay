@@ -8,7 +8,7 @@ $day = fn(?int $time): string => $time ? date('j F Y', $time) : 'Not published';
 <?php elseif ($search['status'] === 'available'): ?>
   <div class="answer">
     <div class="answer-top"><div><h2><?= e($domain) ?></h2><p>Nobody has registered this name yet.</p></div>
-      <a class="btn" data-need="domain" data-domain="<?= e($domain) ?>" href="/?need=domain&amp;for=<?= e(urlencode($domain)) ?>#contact"><?= $search['sold'] ? 'Get it' : 'Ask us about it' ?></a></div>
+      <a class="btn" data-need="domain" data-domain="<?= e($domain) ?>" href="./?need=domain&amp;for=<?= e(urlencode($domain)) ?>#contact"><?= $search['sold'] ? 'Get it' : 'Ask us about it' ?></a></div>
   </div>
 <?php elseif (!$r): ?>
   <p class="note"><?= $search['status'] === 'taken' ? 'This domain is registered, but its registry did not send the details.' : 'The registry did not answer just now. Please try again in a minute.' ?></p>

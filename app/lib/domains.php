@@ -126,6 +126,17 @@ function ask_registries(array $urls): array
         };
         curl_multi_remove_handle($multi, $h);
     }
+
+    // Try the older service for anything still unknown, but stop if it can't be reached either.
+    $silent = [];
+    foreach ($answers as $domain => $answer) {
+        $backup = WHOIS_BACKUP[substr(strrchr($domain, '.'), 1)] ?? null;
+        if ($answer['status'] === 'unknown' && $backup && !isset($silent[$backup])) {
+            $second = ask_whois($backup, $domain);
+            $silent += $second ? [] : [$backup => true];
+            $answers[$domain] = $second ?? $answer;
+        }
+    }
     return $answers;
 }
 

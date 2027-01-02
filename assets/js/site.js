@@ -89,7 +89,7 @@
       button.disabled = true;
       let error;
       try {
-        const reply = await fetch('/newsletter', { method: 'POST', body: new FormData(news), headers: { Accept: 'application/json' } });
+        const reply = await fetch('newsletter.php', { method: 'POST', body: new FormData(news), headers: { Accept: 'application/json' } });
         error = (await reply.json()).error;
       } catch (e) {
         error = 'That did not send. Check your connection and try again.';
@@ -100,9 +100,9 @@
     };
   }
   /* Searches: domains, whois and transfer. The server sends the finished rows. */
-  const ask = async (address, domain) => {
+  const ask = async (type, domain) => {
     try {
-      const reply = await fetch(address + '?domain=' + encodeURIComponent(domain), { headers: { Accept: 'application/json' } });
+      const reply = await fetch('search.php?type=' + type + '&domain=' + encodeURIComponent(domain), { headers: { Accept: 'application/json' } });
       const data = await reply.json();
       if (data.html) return data.html;
       return '<p class="note bad">' + data.error + '</p>';
@@ -135,7 +135,7 @@
       record.append(make('p', 'note busy', 'Opening the record…'));
       row.append(record);
       link.textContent = 'Close';
-      record.innerHTML = await ask('/api/whois', link.dataset.whois);
+      record.innerHTML = await ask('whois', link.dataset.whois);
     });
 
     /* "Search .ng names" puts that ending first, and searches if a name is already typed */
@@ -181,7 +181,7 @@
     button.textContent = 'Sending…';
     let errors;
     try {
-      const reply = await fetch('/', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const reply = await fetch('./', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       errors = (await reply.json()).errors;
     } catch (e) {
       errors = { form: 'Your message was not sent. Check your connection and try again.' };

@@ -1,7 +1,17 @@
-<?php view('head', [
+<?php
+require __DIR__ . '/app/bootstrap.php';
+
+$typed = typed('domain');
+$search = $typed === '' ? null : search_domains($typed);
+$faqs = faqs('domains');
+$contact = ['interests' => interests(plans()), 'form' => ['interest' => 'domain'], 'errors' => [], 'sent' => false];
+$extensions = domain_extensions();
+
+view('head', [
     'title'       => 'Domain registration, including .ng and .com.ng | Webplay',
     'description' => 'Search for a domain name and register .com, .com.ng, .ng, .co.uk, .org and more. See at once which names are free and who owns the ones that are taken.',
-]) ?>
+]);
+?>
 <body id="top">
 <a class="skip" href="#find">Skip to domain search</a>
 <?php view('header') ?>
@@ -12,7 +22,7 @@
     <div class="intro-text">
       <h1>Find the right domain name for your business</h1>
       <p>Your name online is how customers find you, remember you and trust your email. Search once to check every ending we offer, including .ng and .com.ng.</p>
-      <?php view('finder', ['action' => '/domains', 'typed' => $typed, 'search' => $search, 'extensions' => $extensions]) ?>
+      <?php view('finder', ['action' => 'domains.php', 'typed' => $typed, 'search' => $search, 'extensions' => $extensions]) ?>
     </div>
     <img src="<?= asset('img/domains-large.webp') ?>" width="960" height="780" alt="">
   </div>
@@ -36,7 +46,7 @@
       <li class="offer">
         <h3>Free with hosting</h3>
         <p>Every hosting plan includes a .com.ng domain, so you can get your name and your website together.</p>
-        <a class="text" href="/#hosting">See hosting plans</a>
+        <a class="text" href="./#hosting">See hosting plans</a>
       </li>
     </ul>
     <p class="lead">Want a different ending? We can register most of them. Type the full name in the search, such as yourname.africa, or <a class="text" href="#contact">ask us for a price</a>.</p>
@@ -71,7 +81,7 @@
 
 <section class="band flush">
   <div class="wrap pair top">
-    <div><h2>Questions about registering a domain</h2><p class="lead">Already have a domain with another company? <a class="text" href="/domain-transfer">Move it to Webplay</a>.</p></div>
+    <div><h2>Questions about registering a domain</h2><p class="lead">Already have a domain with another company? <a class="text" href="domain-transfer.php">Move it to Webplay</a>.</p></div>
     <?php view('faqs', ['faqs' => $faqs]) ?>
   </div>
 </section>

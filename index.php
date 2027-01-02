@@ -1,4 +1,31 @@
 <?php
+require __DIR__ . '/app/bootstrap.php';
+
+$plans = plans();
+$interests = interests($plans);
+$errors = [];
+$form = ['interest' => typed('need'), 'domain' => typed('for')];
+
+// The contact form on every page is sent here.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $errors = save_enquiry($_POST, $interests);
+    if (wants_json()) {
+        json_out(['ok' => !$errors, 'errors' => $errors], $errors ? 422 : 200);
+    }
+    if (!$errors) {
+        header('Location: ./?sent=1#contact', true, 303);
+        exit;
+    }
+    $form = array_filter($_POST, 'is_string');
+}
+
+$extensions = domain_extensions();
+$faqs = faqs();
+$clients = clients();
+$sent = typed('sent') === '1';
+$typed = typed('domain');
+$search = $typed === '' ? null : search_domains($typed);
+
 view('head', [
     'title'       => 'Webplay | AI-powered web hosting, domains and email',
     'description' => 'Web hosting, domain names, email and websites for businesses and creators in Africa and around the world. Stay online, get found and earn more.',
@@ -18,16 +45,16 @@ view('head', [
     <div class="hero-text" id="find">
       <h1>Grow your business with AI-powered web hosting</h1>
       <p>Get a website that stays online, shows up when customers search and helps turn visits into sales. Our AI-powered tools handle the technical work, so businesses and creators in Africa and around the world can focus on growing.</p>
-      <?php view('finder', ['action' => '/#find', 'typed' => $typed, 'search' => $search, 'extensions' => $extensions]) ?>
+      <?php view('finder', ['action' => './#find', 'typed' => $typed, 'search' => $search, 'extensions' => $extensions]) ?>
     </div>
   </div>
 </section>
 
 <section class="services">
   <div class="wrap tiles">
-    <a href="/domains"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Find and register the right name for your business</span></a>
+    <a href="domains.php"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Find and register the right name for your business</span></a>
     <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . price(min(array_map('monthly', $plans))) . ' a month, with a free .com.ng domain' : 'A home for your website and email' ?></span></a>
-    <a href="/professional-email"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Look professional with email on your own name</span></a>
+    <a href="professional-email.php"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Look professional with email on your own name</span></a>
     <a href="#design"><img src="<?= asset('img/websites.webp') ?>" width="400" height="325" alt=""><b>Websites</b><span>Designed, built and launched for you</span></a>
   </div>
 </section>
@@ -72,7 +99,7 @@ view('head', [
           <li><?= icon('check') ?><span><b>WordPress</b> included</span></li>
           <li><?= icon('check') ?><span><b>cPanel</b> control panel</span></li>
         </ul>
-        <a class="btn<?= $p['is_recommended'] ? '' : ' line' ?>" data-need="<?= e($p['slug']) ?>" href="/?need=<?= e($p['slug']) ?>#contact">Choose <?= e($p['name']) ?></a>
+        <a class="btn<?= $p['is_recommended'] ? '' : ' line' ?>" data-need="<?= e($p['slug']) ?>" href="./?need=<?= e($p['slug']) ?>#contact">Choose <?= e($p['name']) ?></a>
       </article>
     <?php endforeach ?>
     </div>
@@ -103,7 +130,7 @@ view('head', [
       <h2>No website yet? We will design, build and launch it for you</h2>
       <p class="lead">Tell us about your business and we will create a website around it, from <?= price(280000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
       <ul class="ticks"><li><?= icon('check') ?>Company email addresses</li><li><?= icon('check') ?>Contact form</li><li><?= icon('check') ?>Facebook page</li><li><?= icon('check') ?>Basic SEO</li></ul>
-      <a class="btn" data-need="design" href="/?need=design#contact">Start my website</a>
+      <a class="btn" data-need="design" href="./?need=design#contact">Start my website</a>
     </div>
   </div>
 </section>
@@ -114,7 +141,7 @@ view('head', [
     <div>
       <h2>Start your own hosting business and sell under your own name</h2>
       <p class="lead">Ideal for web designers, agencies and anyone who already looks after websites for other people. You get your own cPanel reseller account, choose your plans, set your prices and keep your own customers, while we look after the servers.</p>
-      <a class="btn" data-need="reseller" href="/?need=reseller#contact">Ask about reselling</a>
+      <a class="btn" data-need="reseller" href="./?need=reseller#contact">Ask about reselling</a>
     </div>
   </div>
 </section>
