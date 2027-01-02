@@ -30,6 +30,8 @@ For a subdomain, keep `app/` beside that subdomain's folder in the same way.
 - **Hosting plans and prices:** the `plans` table. Prices are in naira a year.
 - **Domain extensions and prices:** the `domain_extensions` table. An empty price is not shown.
 - **Questions and answers:** the `faqs` table.
+- **Dollar prices:** naira price plus 10%, converted at a rate the site refreshes once a day (free public data, saved in `exchange_rate`). To set your own rate, use `naira_per_dollar` in `app/config.php`. The 10% is in `app/lib/currency.php`.
+- **Who sees naira:** visitors with a Nigerian internet address. Everyone can change it with the switch. Refresh the address list yearly with `tools/update-nigeria-ips.php`.
 - **Menus:** `app/pages.php`. It also lists the pages that are not built yet.
 - **Client logos:** put the picture in `public/assets/img/clients/` and its file name in the `clients` table. Clients without one show a placeholder.
 - **Newsletter sign-ups:** the `subscribers` table.

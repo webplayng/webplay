@@ -75,3 +75,10 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email      VARCHAR(190) NOT NULL UNIQUE,
   created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- One row: how many naira buy one dollar. The site refreshes it once a day.
+CREATE TABLE IF NOT EXISTS exchange_rate (
+  id         TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+  rate       DECIMAL(12,4) NOT NULL,
+  checked_at DATETIME      NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

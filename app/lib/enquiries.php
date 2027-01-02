@@ -6,7 +6,7 @@ function interests(array $plans): array
 {
     $list = ['domain' => 'A domain name'];
     foreach ($plans as $p) {
-        $list[$p['slug']] = $p['name'] . ' hosting, ' . naira(monthly($p)) . ' a month';
+        $list[$p['slug']] = $p['name'] . ' hosting plan';
     }
     return $list + [
         'transfer'  => 'Moving a domain to Webplay',
@@ -59,7 +59,7 @@ function save_enquiry(array $post, array $interests): array
         return $errors;
     }
     if (!within_limit('enquiry', 5, 60)) {
-        return ['form' => 'You have sent several messages already. Please call us on ' . COMPANY['sales'] . '.'];
+        return ['form' => 'You have sent several messages already. Please call us on ' . COMPANY['phone'] . '.'];
     }
 
     query('INSERT INTO enquiries (name, email, phone, interest, domain, message) VALUES (?,?,?,?,?,?)', [

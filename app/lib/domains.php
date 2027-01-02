@@ -52,7 +52,7 @@ function search_domains(string $input): array
         $results[] = [
             'domain' => $domain,
             'status' => $known[$domain],
-            'price'  => $x['price_naira'] === null ? null : naira((int) $x['price_naira']),
+            'price'  => $x['price_naira'] === null ? null : ['ngn' => naira((int) $x['price_naira']), 'usd' => dollars((float) $x['price_naira'])],
         ];
     }
     return ['name' => $name, 'results' => $results];

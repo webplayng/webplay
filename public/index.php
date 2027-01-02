@@ -15,6 +15,13 @@ $path = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/', '/') ?: '
 $get = fn(string $key): string => is_string($_GET[$key] ?? null) ? $_GET[$key] : '';
 $wantsJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
 
+// The NGN / USD switch, for visitors without JavaScript.
+if (in_array($get('currency'), CURRENCIES, true)) {
+    setcookie('currency', $get('currency'), ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax']);
+    header('Location: ' . ($path === '/' ? '/' : '/' . ltrim($path, '/')), true, 303);
+    exit;
+}
+
 try {
     if ($path === '/api/domains') {
         session_write_close(); // let other requests from this visitor run meanwhile
@@ -82,7 +89,7 @@ try {
 } catch (PDOException $problem) {
     error_log($problem->getMessage());
     if ($wantsJson) {
-        json_out(['error' => 'Something went wrong on our side. Please try again shortly.', 'errors' => ['form' => 'We could not save your message. Please call us on ' . COMPANY['sales'] . '.']], 503);
+        json_out(['error' => 'Something went wrong on our side. Please try again shortly.', 'errors' => ['form' => 'We could not save your message. Please call us on ' . COMPANY['phone'] . '.']], 503);
     }
     http_response_code(503);
     view('unavailable');

@@ -35,7 +35,7 @@ view('head', [
 <section class="services">
   <div class="wrap tiles">
     <a href="#find" data-focus="domain-box"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Find and register the right name for your business</span></a>
-    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . naira(min(array_map('monthly', $plans))) . ' a month, with a free .com.ng domain' : 'A home for your website and email' ?></span></a>
+    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . price(min(array_map('monthly', $plans))) . ' a month, with a free .com.ng domain' : 'A home for your website and email' ?></span></a>
     <a href="/professional-email"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Look professional with email on your own name</span></a>
     <a href="#design"><img src="<?= asset('img/websites.webp') ?>" width="400" height="325" alt=""><b>Websites</b><span>Designed, built and launched for you</span></a>
   </div>
@@ -45,13 +45,13 @@ view('head', [
   <div class="wrap pair">
     <div>
       <h2>A website that works as hard as you do and helps your business get found</h2>
-      <p class="lead">We are bringing AI into our services, with people still in charge, so you can spend your time on your business.</p>
-      <p class="lead">That includes search engine optimisation (SEO), the work that helps Google understand your pages. Clear wording, quick pages and the right keywords help you appear when people search for what you sell.</p>
+      <p class="lead">AI monitoring watches over your website and AI-powered SEO helps people discover it, with our team in charge, so you can spend your time on your business.</p>
+      <p class="lead">Search engine optimisation (SEO) is the work that helps Google understand your pages. Clear wording, quick pages and the right keywords help you appear when people search for what you sell.</p>
       <a class="btn" href="#hosting">See hosting plans</a>
     </div>
     <ul class="aims">
-      <li><?= icon('pulse') ?><div><h3>Always available</h3><p>AI helps us spot trouble early, so your website stays open to customers day and night. It is backed by our 99.9% uptime guarantee.</p></div></li>
-      <li><?= icon('search') ?><div><h3>Easy to find</h3><p>AI-assisted SEO improves your titles, descriptions and content, so search engines can match you with the right customers.</p></div></li>
+      <li><?= icon('pulse') ?><div><h3>Always available</h3><p>AI monitoring checks your website day and night and alerts us to trouble early, so it stays open to customers. It is backed by our 99.9% uptime guarantee.</p></div></li>
+      <li><?= icon('search') ?><div><h3>Easy to find</h3><p>Our AI-powered SEO help improves your titles, descriptions and content, so search engines can match you with the right customers.</p></div></li>
       <li><?= icon('growth') ?><div><h3>Built to earn</h3><p>Clear pages and smarter marketing guide visitors towards calling, booking or buying from you.</p></div></li>
     </ul>
   </div>
@@ -64,13 +64,14 @@ view('head', [
       <h2>Hosting plans that grow with you, from your first website to your busiest</h2>
       <p>Start with the space you need today and move up when you are ready. Every plan includes a free .com.ng domain, WordPress, cPanel and our 99.9% uptime guarantee.</p>
     </div>
+    <div class="money-row"><span>Show prices in</span><?php view('currency-switch') ?></div>
     <div class="plans">
     <?php foreach ($plans as $p): ?>
       <article<?= $p['is_recommended'] ? ' class="best"' : '' ?>>
         <h3><?= e($p['name']) ?><?php if ($p['is_recommended']): ?> <em>Recommended</em><?php endif ?></h3>
         <p><?= e($p['tagline']) ?></p>
-        <p class="price"><?= naira(monthly($p)) ?><small>/month</small></p>
-        <p class="billed"><?= naira((int) $p['price_naira']) ?> billed yearly</p>
+        <p class="price"><?= price(monthly($p)) ?><small>/month</small></p>
+        <p class="billed"><?= price((float) $p['price_naira']) ?> billed yearly</p>
         <ul>
           <li><?= icon('check') ?><span>Free <b>.com.ng</b> domain</span></li>
           <?php if ($p['disk_mb']): ?><li><?= icon('check') ?><span><b><?= disk_size((int) $p['disk_mb']) ?></b> disk space</span></li><?php endif ?>
@@ -109,7 +110,7 @@ view('head', [
     <img class="photo" src="<?= asset('img/web-design.webp') ?>" width="1000" height="750" alt="A shop owner working on a laptop" loading="lazy">
     <div>
       <h2>No website yet? We will design, build and launch it for you</h2>
-      <p class="lead">Tell us about your business and we will create a 5 to 7 page website in about 3 days, for <?= naira(25000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
+      <p class="lead">Tell us about your business and we will create a 5 to 7 page website in about 3 days, for <?= price(25000) ?>. It comes with everything customers expect to see, and you can update it yourself whenever something changes.</p>
       <ul class="ticks"><li><?= icon('check') ?>Company email addresses</li><li><?= icon('check') ?>Contact form</li><li><?= icon('check') ?>Facebook page</li><li><?= icon('check') ?>Basic SEO</li></ul>
       <a class="btn" data-need="design" href="/?need=design#contact">Start my website</a>
     </div>
@@ -132,7 +133,7 @@ view('head', [
     <div>
       <h2>AI-powered hosting, backed by real people you can call</h2>
       <p class="lead">Technology does a lot of the work, but some things need a conversation. If something goes wrong with your website, domain or email, call our support line and talk to a person who can help.</p>
-      <a class="btn" href="<?= COMPANY['support_link'] ?>"><?= icon('phone') ?><?= COMPANY['support'] ?></a>
+      <a class="btn" href="<?= COMPANY['phone_link'] ?>"><?= icon('phone') ?><?= COMPANY['phone'] ?></a>
     </div>
     <dl>
       <div><dd>2010</dd><dt>Hosting websites since</dt></div>
@@ -148,7 +149,7 @@ view('head', [
     <div><h2>Common questions about domains, hosting and getting started</h2><p class="lead">New to all this? These answers cover what most people ask before they buy. If yours is not here, <a class="text" href="#contact">send us a message</a>.</p></div>
     <div class="faqs">
     <?php foreach ($faqs as $i => $f): ?>
-      <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($f['question']) ?><?= icon('plus') ?></summary><p><?= e($f['answer']) ?></p></details>
+      <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($f['question']) ?><?= icon('plus') ?></summary><p><?= $f['html'] ?></p></details>
     <?php endforeach ?>
     </div>
   </div>
@@ -160,8 +161,8 @@ view('head', [
       <h2>Talk to us about your website, domain or email</h2>
       <p class="lead">Tell us what you want to do and we will recommend the right option for your budget. We are here <?= COMPANY['hours'] ?>.</p>
       <ul class="lines">
-        <li><span>Sales</span><a href="<?= COMPANY['sales_link'] ?>"><?= COMPANY['sales'] ?></a></li>
-        <li><span>Support</span><a href="<?= COMPANY['support_link'] ?>"><?= COMPANY['support'] ?></a></li>
+        <li><span>Phone</span><a href="<?= COMPANY['phone_link'] ?>"><?= COMPANY['phone'] ?></a></li>
+        <li><span>Chat</span><a href="https://wa.me/<?= COMPANY['whatsapp'] ?>" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><span>Email</span><a href="mailto:<?= COMPANY['email'] ?>"><?= COMPANY['email'] ?></a></li>
         <li><span>Office</span><p><?= e(COMPANY['address']) ?></p></li>
       </ul>

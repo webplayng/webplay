@@ -9,10 +9,12 @@
       </div>
     <?php endforeach ?>
     </nav>
+    <?php view('currency-switch') ?>
     <a class="btn" href="/client-login">Client Login</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><?= icon('menu') ?></summary>
       <nav aria-label="Phone menu">
+        <div class="money-row"><span>Show prices in</span><?php view('currency-switch') ?></div>
       <?php foreach (MENU as $group => $items): ?>
         <details name="menu-group"><summary><?= e($group) ?><?= icon('down') ?></summary><?php foreach ($items as $label => $href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach ?></details>
       <?php endforeach ?>

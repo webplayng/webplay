@@ -28,9 +28,9 @@ function plans(): array
 }
 
 /** Plans are billed yearly and shown per month. */
-function monthly(array $plan): int
+function monthly(array $plan): float
 {
-    return (int) round($plan['price_naira'] / 12);
+    return $plan['price_naira'] / 12;
 }
 
 function domain_extensions(): array
@@ -38,9 +38,14 @@ function domain_extensions(): array
     return query('SELECT * FROM domain_extensions WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
 }
 
+/** Write a price in an answer as {25000}. It is shown in the visitor's currency. */
 function faqs(): array
 {
-    return query('SELECT question, answer FROM faqs WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
+    $faqs = query('SELECT question, answer FROM faqs WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
+    foreach ($faqs as &$f) {
+        $f['html'] = preg_replace_callback('~\{(\d+)\}~', fn($m) => price((float) $m[1]), e($f['answer']));
+    }
+    return $faqs;
 }
 
 function clients(): array

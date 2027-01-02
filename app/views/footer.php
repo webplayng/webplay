@@ -4,7 +4,7 @@
       <div class="foot-brand">
         <a class="brand" href="/"><?php view('logo') ?></a>
         <ul>
-          <li><?= icon('phone') ?><a href="<?= COMPANY['sales_link'] ?>"><?= COMPANY['sales'] ?></a></li>
+          <li><?= icon('phone') ?><a href="<?= COMPANY['phone_link'] ?>"><?= COMPANY['phone'] ?></a></li>
           <li><?= icon('mail') ?><a href="mailto:<?= COMPANY['email'] ?>"><?= COMPANY['email'] ?></a></li>
           <li><?= icon('pin') ?><span><?= e(COMPANY['address']) ?></span></li>
         </ul>

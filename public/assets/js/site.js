@@ -48,7 +48,7 @@
     });
     document.addEventListener('click', (event) => {
       if (!event.target.closest('.drop') || event.target.closest('.panel a')) open(null);
-      if (!event.target.closest('#menu') || event.target.closest('#menu a')) $('menu').open = false;
+      if (!event.target.closest('#menu') || event.target.closest('#menu a:not([data-currency-pick])')) $('menu').open = false;
     });
   }
 
@@ -63,6 +63,20 @@
     button.onkeydown = (event) => { if (event.key === ' ') { event.preventDefault(); show(card.hidden); } };
     document.addEventListener('click', (event) => { if (!wa.contains(event.target)) show(false); });
     wa.addEventListener('keydown', (event) => { if (event.key === 'Escape') { show(false); button.focus(); } });
+  }
+
+  /* NGN / USD switch. Both prices are in the page, so nothing has to load again. */
+  const picks = document.querySelectorAll('[data-currency-pick]');
+  for (const pick of picks) {
+    pick.onclick = (event) => {
+      event.preventDefault();
+      const chosen = pick.dataset.currencyPick;
+      root.dataset.currency = chosen;
+      document.cookie = 'currency=' + chosen + ';path=/;max-age=31536000;samesite=lax';
+      for (const p of picks) {
+        if (p.dataset.currencyPick === chosen) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+      }
+    };
   }
 
   /* Newsletter */
@@ -110,7 +124,8 @@
         row.append(what);
         if (r.status !== 'taken') {
           if (r.price) {
-            const price = make('span', 'price', r.price);
+            const price = make('span', 'price');
+            price.append(make('span', 'ngn', r.price.ngn), make('span', 'usd', r.price.usd));
             price.append(make('small', '', '/year'));
             row.append(price);
           }

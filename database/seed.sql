@@ -16,7 +16,7 @@ INSERT IGNORE INTO domain_extensions (ext,rdap_url,sort_order) VALUES
 INSERT IGNORE INTO faqs (question,answer,sort_order) VALUES
 ('What is the difference between a domain and hosting?','A domain is your address, such as yourname.ng. Hosting is the space where your website and email live. You need both, and every hosting plan here comes with a free .com.ng domain.',1),
 ('Can I get email addresses with my own domain?','Yes. Every plan includes them, from 20 addresses on Starter to 100 on Business, so you can use info@yourname.ng in place of a free email account.',2),
-('I don''t have a website yet. Can you build one?','Yes. Our website package is ₦25,000 for 5 to 7 pages and takes about 3 days. Send us a message and tell us about your business.',3),
+('I don''t have a website yet. Can you build one?','Yes. Our website package is {25000} for 5 to 7 pages and takes about 3 days. Send us a message and tell us about your business.',3),
 ('How do I manage my hosting?','Every plan comes with cPanel, where you create email addresses, upload files and set up databases from your browser. WordPress is included too, so you can build and edit your website without writing code.',4),
 ('Can I sell hosting to my own customers?','Yes. That is what a reseller account is for. You get your own cPanel reseller account, set your own prices and look after your own customers.',5);
 
@@ -29,3 +29,6 @@ INSERT IGNORE INTO clients (name,logo,sort_order) VALUES
 ('Voice of Freedom Ministries',NULL,6),
 ('TravelNow Logistics','travelnow.webp',7),
 ('SevenStar Intl Schools Abuja',NULL,8);
+
+-- The rate on 2 January 2027. It updates itself from here.
+INSERT IGNORE INTO exchange_rate (id,rate,checked_at) VALUES (1,1393.8541,'2027-01-02 00:00:00');
