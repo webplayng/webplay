@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 const COMPANY = [
     'name'          => 'Webplay Technologies Ltd',
-    'sales'         => '0813 909 7050',
+    'sales'         => '+234 813 909 7050',
     'sales_link'    => 'tel:+2348139097050',
-    'support'       => '0805 593 8262',
+    'support'       => '+234 805 593 8262',
     'support_link'  => 'tel:+2348055938262',
     'email'         => 'info@webplayng.net',
-    'address'       => '61 Upper Adesuwa Road, Water Resources, G.R.A., Benin City, Edo State',
-    'hours'         => 'Monday to Saturday, 8am to 5pm',
+    'address'       => '61 Upper Adesuwa Road, Water Resources, G.R.A., Benin City, Edo State, Nigeria',
+    'hours'         => 'Monday to Saturday, 8am to 5pm Nigerian time',
 ];
 
 date_default_timezone_set('Africa/Lagos');
@@ -22,6 +22,7 @@ if (!is_file($configFile)) {
 $config = require $configFile;
 ini_set('display_errors', empty($config['debug']) ? '0' : '1');
 
+require __DIR__ . '/pages.php';
 require __DIR__ . '/lib/helpers.php';
 require __DIR__ . '/lib/data.php';
 require __DIR__ . '/lib/domains.php';

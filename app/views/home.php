@@ -3,8 +3,8 @@ $val = fn(string $key): string => e($form[$key] ?? '');
 $bad = fn(string $key): string => '<small class="error" id="error-' . $key . '">' . e($errors[$key] ?? '') . '</small>';
 $tags = fn(string $key): string => 'aria-describedby="error-' . $key . '"' . (isset($errors[$key]) ? ' aria-invalid="true"' : '');
 view('head', [
-    'title'       => 'Webplay | Domain names and web hosting in Nigeria',
-    'description' => 'Find your domain name and host your website with Webplay. Web hosting, reseller hosting, VPN and web design for businesses in Nigeria since 2010.',
+    'title'       => 'Webplay | Intelligent web hosting, domains and email',
+    'description' => 'Web hosting, domain names, email and websites for businesses and creators in Africa and around the world. Stay online, get found and earn more.',
 ]);
 ?>
 <body id="top">
@@ -19,8 +19,8 @@ view('head', [
   </picture>
   <div class="wrap">
     <div class="hero-text" id="find">
-      <h1>Web hosting and domains for Nigerian businesses</h1>
-      <p>Find your name, put your website online and get email on your own address. Real people are here to help.</p>
+      <h1>Put intelligence behind your website</h1>
+      <p>AI-assisted hosting for businesses and creators in Africa and around the world. Stay online, get found and earn more from your website.</p>
       <form class="finder" id="finder" action="/#find" method="get" role="search">
         <?= icon('search') ?>
         <input id="domain-box" name="domain" type="text" value="<?= e($typed) ?>" placeholder="Find your domain name" aria-label="Find your domain name" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" maxlength="253" required>
@@ -34,15 +34,30 @@ view('head', [
 
 <section class="services">
   <div class="wrap tiles">
-    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Web hosting</b><span><?= $plans ? 'From ' . naira((int) min(array_column($plans, 'price_naira'))) . ' a year' : 'Space for your website' ?></span></a>
-    <a href="#find" data-focus="domain-box"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domain names</b><span>Search and register</span></a>
-    <a href="#reseller"><img src="<?= asset('img/reseller.webp') ?>" width="400" height="325" alt=""><b>Reseller hosting</b><span>Start your own brand</span></a>
-    <a href="#vpn"><img src="<?= asset('img/vpn.webp') ?>" width="400" height="325" alt=""><b>VPN</b><span>Browse in private</span></a>
+    <a href="#find" data-focus="domain-box"><img src="<?= asset('img/domains.webp') ?>" width="400" height="325" alt=""><b>Domains</b><span>Register the name you want</span></a>
+    <a href="#hosting"><img src="<?= asset('img/hosting.webp') ?>" width="400" height="325" alt=""><b>Hosting</b><span><?= $plans ? 'From ' . naira((int) min(array_column($plans, 'price_naira'))) . ' a year' : 'Space for your website' ?></span></a>
+    <a href="/professional-email"><img src="<?= asset('img/email.webp') ?>" width="400" height="325" alt=""><b>Email</b><span>Use your own address</span></a>
+    <a href="#design"><img src="<?= asset('img/websites.webp') ?>" width="400" height="325" alt=""><b>Websites</b><span>Designed and built for you</span></a>
+  </div>
+</section>
+
+<section class="band grey" id="intelligence">
+  <div class="wrap pair">
+    <div>
+      <h2>A website that works as hard as you do</h2>
+      <p class="lead">We are bringing AI into our services, with people still in charge, so you can spend your time on your business.</p>
+      <a class="btn" href="#hosting">See hosting plans</a>
+    </div>
+    <ul class="aims">
+      <li><?= icon('pulse') ?><div><h3>Always available</h3><p>AI helps us spot trouble early, backed by our 99.9% uptime guarantee.</p></div></li>
+      <li><?= icon('search') ?><div><h3>Easy to find</h3><p>AI-assisted SEO helps customers and search engines understand what you offer.</p></div></li>
+      <li><?= icon('growth') ?><div><h3>Built to earn</h3><p>Clear pages and smarter marketing help turn more visitors into customers.</p></div></li>
+    </ul>
   </div>
 </section>
 
 <?php if ($plans): ?>
-<section class="band grey" id="hosting">
+<section class="band" id="hosting">
   <div class="wrap">
     <div class="head">
       <h2>Simple hosting plans</h2>
@@ -64,6 +79,19 @@ view('head', [
       </article>
     <?php endforeach ?>
     </div>
+  </div>
+</section>
+<?php endif ?>
+
+<?php if ($clients): ?>
+<section class="band grey" id="clients">
+  <div class="wrap">
+    <h2 class="center">Trusted by organizations &amp; companies worldwide</h2>
+    <ul class="clients">
+    <?php foreach ($clients as $c): ?>
+      <li><?php if ($c['logo']): ?><img src="<?= asset('img/clients/' . $c['logo']) ?>" alt="<?= e($c['name']) ?>" loading="lazy"><?php else: /* placeholder until there is a logo file */ ?><i aria-hidden="true"><?= e(initials($c['name'])) ?></i><span><?= e($c['name']) ?></span><?php endif ?></li>
+    <?php endforeach ?>
+    </ul>
   </div>
 </section>
 <?php endif ?>

@@ -37,6 +37,11 @@ function faqs(): array
     return query('SELECT question, answer FROM faqs WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
 }
 
+function clients(): array
+{
+    return query('SELECT name, logo FROM clients WHERE is_active = 1 ORDER BY sort_order')->fetchAll();
+}
+
 /** Counts this visit and returns false when the visitor has gone over the limit. */
 function within_limit(string $kind, int $max, int $minutes): bool
 {

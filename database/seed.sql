@@ -19,3 +19,13 @@ INSERT IGNORE INTO faqs (question,answer,sort_order) VALUES
 ('I don''t have a website yet. Can you build one?','Yes. Our website package is ₦25,000 for 5 to 7 pages and takes about 3 days. Send us a message and tell us about your business.',3),
 ('How do I manage my hosting?','Every plan comes with cPanel, where you create email addresses, upload files and set up databases from your browser.',4),
 ('Can I sell hosting to my own customers?','Yes. That is what a reseller account is for. You get your own cPanel reseller account, set your own prices and look after your own customers.',5);
+
+INSERT IGNORE INTO clients (name,logo,sort_order) VALUES
+('Astra Polaris Bank',NULL,1),
+('Tonimas Group',NULL,2),
+('Desteward Group',NULL,3),
+('360 Lounge & Bar',NULL,4),
+('Olden Nig Ltd',NULL,5),
+('Voice of Freedom Ministries',NULL,6),
+('TravelNow Logistics','travelnow.webp',7),
+('SevenStar Intl Schools Abuja',NULL,8);

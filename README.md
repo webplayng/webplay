@@ -30,6 +30,9 @@ For a subdomain, keep `app/` beside that subdomain's folder in the same way.
 - **Hosting plans and prices:** the `plans` table. Prices are in naira a year.
 - **Domain extensions and prices:** the `domain_extensions` table. An empty price is not shown.
 - **Questions and answers:** the `faqs` table.
+- **Menus:** `app/pages.php`. It also lists the pages that are not built yet.
+- **Client logos:** put the picture in `public/assets/img/clients/` and its file name in the `clients` table. Clients without one show a placeholder.
+- **Newsletter sign-ups:** the `subscribers` table.
 - **Messages from the contact form:** the `enquiries` table.
 - **Web design price:** `app/views/home.php`, and the answer about it in `faqs`.
 - **Colours:** the first lines of `public/assets/css/site.css`.

@@ -45,7 +45,13 @@ function shield(a=C.lime,b=C.white){const p=new T.Shape();p.moveTo(0,1.7);p.bezi
  const ex=(s,d,m,z)=>{const o=mesh(new T.ExtrudeGeometry(p,{depth:d,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:8,curveSegments:40}),m,0,0,z);o.scale.set(s,s,1);return o};
  const g=G(ex(1,.45,C.deep,-.2),ex(.78,.1,a,.32));
  const k=m=>m;g.add(mesh(new T.SphereGeometry(.34,32,24),b,0,.22,.5),box(.3,.9,.34,.12,b,0,-.3,.5));return g}
+function envelope(){const g=G(box(3.3,2.2,.42,.16,C.white,0,0,0));
+ const p=new T.Shape();p.moveTo(-1.5,1.0);p.lineTo(1.5,1.0);p.lineTo(.16,-.18);p.quadraticCurveTo(0,-.32,-.16,-.18);p.closePath();
+ g.add(mesh(new T.ExtrudeGeometry(p,{depth:.08,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:5}),C.em,0,-.02,.22));
+ const b=mesh(new T.CylinderGeometry(.5,.5,.22,48),C.lime,1.55,1.05,.35);b.rotation.x=Math.PI/2;g.add(b);
+ const t=(x,y,r,l)=>{const k=box(.12,l,.12,.05,C.white,1.55+x,1.05+y,.5);k.rotation.z=r;g.add(k)};t(-.13,-.05,.75,.26);t(.1,.02,-.7,.46);return g}
 const S={
+ email(){const s=envelope();s.position.y=1.55;s.rotation.set(-.08,-.42,0);return[s,[0,2.4,10.4],[0,1.45,0],640,520,24,-.05]},
  hero(){const s=servers([C.ink,C.white,C.em,C.lime]);s.position.set(1.75,-1.9,-1.5);s.rotation.y=-.25;s.scale.setScalar(1.12);
   const b=browser(4.3,2.9,'yourname.ng');b.position.set(-.85,.15,1.1);b.rotation.set(-.06,.32,.04);
   const gl=globe(1.05);gl.position.set(2.2,-1.45,1.75);

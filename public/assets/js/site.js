@@ -20,9 +20,58 @@
       label();
     };
   }
-  /* Phone menu closes after a tap */
-  const menu = $('menu');
-  if (menu) menu.addEventListener('click', (event) => { if (event.target.closest('nav a')) menu.open = false; });
+  /* The menu bar gets a soft shadow once the page moves under it */
+  const bar = $('bar');
+  if (bar) {
+    const lift = () => bar.classList.toggle('stuck', scrollY > 8);
+    addEventListener('scroll', lift, { passive: true });
+    lift();
+
+    /* Dropdowns open on hover (in the CSS), and by click, tap or keyboard here */
+    const drops = [...bar.querySelectorAll('.drop')];
+    const open = (chosen) => {
+      for (const d of drops) {
+        d.classList.toggle('open', d === chosen);
+        d.firstElementChild.setAttribute('aria-expanded', d === chosen);
+      }
+    };
+    for (const d of drops) {
+      d.firstElementChild.onclick = () => open(d.classList.contains('open') ? null : d);
+      d.onmouseleave = () => { if (d.classList.contains('open')) { open(null); d.firstElementChild.blur(); } };
+      d.addEventListener('focusout', (event) => { if (!d.contains(event.relatedTarget)) open(null); });
+    }
+    bar.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const d = drops.find((x) => x.classList.contains('open'));
+      if (d) { open(null); d.firstElementChild.focus(); }
+      $('menu').open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.drop') || event.target.closest('.panel a')) open(null);
+      if (!event.target.closest('#menu') || event.target.closest('#menu a')) $('menu').open = false;
+    });
+  }
+
+  /* Newsletter */
+  const news = $('news');
+  if (news) {
+    news.noValidate = true;
+    news.onsubmit = async (event) => {
+      event.preventDefault();
+      const note = $('news-note'), button = news.querySelector('button');
+      button.disabled = true;
+      let error;
+      try {
+        const reply = await fetch('/newsletter', { method: 'POST', body: new FormData(news), headers: { Accept: 'application/json' } });
+        error = (await reply.json()).error;
+      } catch (e) {
+        error = 'That did not send. Check your connection and try again.';
+      }
+      button.disabled = false;
+      note.textContent = error || 'Thank you. You are on the list.';
+      if (error) $('news-email').focus(); else news.reset();
+    };
+  }
   if (!$('finder')) return;
 
   /* Domain search. The rows match app/views/domain-results.php. */

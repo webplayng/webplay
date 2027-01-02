@@ -9,10 +9,19 @@ function interests(array $plans): array
         $list[$p['slug']] = $p['name'] . ' hosting, ' . naira((int) $p['price_naira']) . ' a year';
     }
     return $list + [
-        'reseller' => 'Reseller hosting',
-        'vpn'      => 'VPN',
-        'design'   => 'A new website',
-        'other'    => 'Something else',
+        'transfer'  => 'Moving a domain to Webplay',
+        'vps'       => 'VPS',
+        'dedicated' => 'Dedicated server',
+        'reseller'  => 'Reseller hosting',
+        'esim'      => 'eSIM',
+        'vpn'       => 'VPN',
+        'email'     => 'Email for my business',
+        'design'    => 'A new website',
+        'software'  => 'Business management software',
+        'marketing' => 'Marketing',
+        'account'   => 'Help with my account',
+        'abuse'     => 'Report abuse',
+        'other'     => 'Something else',
     ];
 }
 
@@ -69,4 +78,25 @@ function save_enquiry(array $post, array $interests): array
         ]);
     }
     return [];
+}
+
+/** Adds someone to the newsletter list. Returns a problem to show, or '' when it worked. */
+function save_subscriber(array $post): string
+{
+    $field = fn(string $key): string => is_string($post[$key] ?? null) ? trim($post[$key]) : '';
+    if (!hash_equals(csrf_token(), $field('csrf'))) {
+        return 'This page was open for a long time. Reload it and try again.';
+    }
+    if ($field('website') !== '') {
+        return '';
+    }
+    if (!filter_var($field('email'), FILTER_VALIDATE_EMAIL) || strlen($field('email')) > 190) {
+        return 'Enter a full email address, such as you@example.com.';
+    }
+    if (!within_limit('newsletter', 5, 60)) {
+        return 'That was a lot of tries. Please wait an hour.';
+    }
+    // Someone already on the list gets the same answer, so nobody can test who has joined.
+    query('INSERT IGNORE INTO subscribers (email) VALUES (?)', [strtolower($field('email'))]);
+    return '';
 }

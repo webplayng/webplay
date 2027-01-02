@@ -27,6 +27,21 @@ try {
         exit;
     }
 
+    if ($path === '/newsletter' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $problem = save_subscriber($_POST);
+        if ($wantsJson) {
+            json_out(['error' => $problem], $problem === '' ? 200 : 422);
+        }
+        header('Location: /?news=' . ($problem === '' ? 'ok' : 'bad') . '#newsletter', true, 303);
+        exit;
+    }
+
+    if (isset(UPCOMING[ltrim($path, '/')])) {
+        [$title, $text, $need] = UPCOMING[ltrim($path, '/')];
+        view('coming', ['title' => $title, 'text' => $text, 'need' => $need]);
+        exit;
+    }
+
     if ($path !== '/') {
         http_response_code(404);
         view('not-found');
@@ -56,6 +71,7 @@ try {
         'plans'      => $plans,
         'extensions' => domain_extensions(),
         'faqs'       => faqs(),
+        'clients'    => clients(),
         'interests'  => $interests,
         'errors'     => $errors,
         'form'       => $form,

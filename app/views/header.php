@@ -1,13 +1,22 @@
-<?php $links = ['hosting' => 'Hosting', 'find' => 'Domains', 'design' => 'Web design', 'reseller' => 'Reseller', 'vpn' => 'VPN', 'questions' => 'Help']; ?>
-<header class="bar">
+<header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="/"><?php view('logo') ?></a>
-    <nav class="links" aria-label="Main"><?php foreach ($links as $id => $label): ?><a href="/#<?= $id ?>"><?= $label ?></a><?php endforeach ?></nav>
-    <a class="call" href="<?= COMPANY['sales_link'] ?>"><?= icon('phone') ?><span><?= COMPANY['sales'] ?></span></a>
-    <a class="btn" href="/#contact">Get started</a>
+    <nav class="links" aria-label="Main">
+    <?php foreach (MENU as $group => $items): ?>
+      <div class="drop">
+        <button type="button" aria-expanded="false"><?= e($group) ?><?= icon('down') ?></button>
+        <div class="panel"><?php foreach ($items as $label => $href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach ?></div>
+      </div>
+    <?php endforeach ?>
+    </nav>
+    <a class="btn" href="/client-login">Client Login</a>
     <details class="menu" id="menu">
       <summary aria-label="Menu"><?= icon('menu') ?></summary>
-      <nav aria-label="Phone menu"><?php foreach ($links as $id => $label): ?><a href="/#<?= $id ?>"><?= $label ?></a><?php endforeach ?><a href="<?= COMPANY['sales_link'] ?>"><?= icon('phone') ?>Call <?= COMPANY['sales'] ?></a></nav>
+      <nav aria-label="Phone menu">
+      <?php foreach (MENU as $group => $items): ?>
+        <details name="menu-group"><summary><?= e($group) ?><?= icon('down') ?></summary><?php foreach ($items as $label => $href): ?><a href="<?= e($href) ?>"><?= e($label) ?></a><?php endforeach ?></details>
+      <?php endforeach ?>
+      </nav>
     </details>
   </div>
 </header>
