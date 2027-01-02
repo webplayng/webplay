@@ -117,7 +117,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* A light grey tint on the right, so the hero stands apart from the next section */
 .hero::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#fff 22%,var(--hero) 62%);mix-blend-mode:multiply;pointer-events:none}
 :root[data-theme=dark] .hero::after{display:none}
-.hero .wrap{position:relative;z-index:2;min-height:564px;display:flex;align-items:center;padding-block:56px}
+.hero .wrap{position:relative;z-index:2;min-height:min(564px,calc(90svh - 72px));display:flex;align-items:center;padding-block:clamp(24px,4vh,56px)}
 .hero-photo{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:70% 30%}
 .hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,var(--page) 27%,color-mix(in srgb,var(--page) 88%,transparent) 42%,color-mix(in srgb,var(--page) 30%,transparent) 58%,transparent 70%)}
 .hero-text{width:min(560px,51%)}
@@ -301,12 +301,13 @@ li>.icon{color:var(--text-green);width:18px;height:18px}
 .news input::placeholder{color:#b9bec1;opacity:1}
 #news-note{margin-top:10px;color:#c4ee7c}
 #news-note:empty{display:none}
-.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-right:72px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff1f}
-.theme{white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:#b9bec1;cursor:pointer}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;margin-top:40px;padding-top:20px;border-top:1px solid #ffffff1f}
+.theme{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:#b9bec1;cursor:pointer}
 .theme:hover{color:#fff}
 .theme .icon{width:17px}
 
-/* WhatsApp. The footer keeps its bottom right corner empty for it. */
+/* WhatsApp. On narrower screens the footer keeps its bottom right corner empty for it. */
+@media(max-width:1340px){.foot-end{padding-right:72px}}
 .wa{position:fixed;right:22px;bottom:22px;z-index:4;display:grid;justify-items:end;gap:12px}
 .wa-btn{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 24px #0003;transition:transform .2s}
 .wa-btn:hover{transform:scale(1.06)}
